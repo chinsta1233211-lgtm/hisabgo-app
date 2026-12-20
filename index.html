@@ -1,0 +1,2517 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b2239">
+<meta name="description" content="HisabGo - Smart Business Management">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="HisabGo">
+<title>HisabGo — Smart Business 360°</title>
+<style>
+:root {
+  --navy: #0b2239;
+  --navy-mid: #133b5c;
+  --teal: #0e9f84;
+  --teal-dark: #097c67;
+  --mint: #e6f7f3;
+  --amber: #f59e0b;
+  --danger: #dc2626;
+  --bg: #eef3f7;
+  --surface: #ffffff;
+  --ink: #142a3f;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --shadow-sm: 0 4px 12px rgba(11, 34, 57, 0.05);
+  --shadow-md: 0 10px 28px rgba(11, 34, 57, 0.09);
+  --radius: 18px;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: radial-gradient(circle at top right, #e2f3ef 0%, #eef3f7 45%, #e8eef5 100%);
+  background-attachment: fixed;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Nastaliq Urdu', sans-serif;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Header */
+header {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 65%, #0f5257 100%);
+  color: #fff;
+  padding: 16px 18px 22px;
+  border-radius: 0 0 26px 26px;
+  box-shadow: 0 12px 30px rgba(11, 34, 57, 0.22);
+  position: relative;
+  overflow: hidden;
+}
+header::after {
+  content: "";
+  position: absolute;
+  top: -40px;
+  inset-inline-end: -40px;
+  width: 140px;
+  height: 140px;
+  background: radial-gradient(circle, rgba(14, 159, 132, 0.28) 0%, transparent 70%);
+  pointer-events: none;
+}
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.brand-group { display: flex; flex-direction: column; }
+.brand-title { font-size: 20px; font-weight: 800; letter-spacing: 0.4px; display: flex; align-items: center; gap: 6px; }
+.brand-badge {
+  background: linear-gradient(135deg, #16c2a2, #0e9f84);
+  color: #04241e;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 99px;
+}
+header small { color: #cbdce8; font-size: 12px; margin-top: 2px; }
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+/* Roman Wall Clock + Digital Timer Widget */
+.clock-widget {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 18px;
+  padding: 8px 12px;
+  color: #fff;
+}
+.roman-clock-wrap {
+  width: 68px;
+  height: 68px;
+  flex: 0 0 68px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #faf6ef 0%, #efe7da 78%, #dfd3c0 100%);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28), inset 0 0 0 2px #1c1917;
+  padding: 3px;
+}
+.roman-clock-svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.roman-numeral {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 9.2px;
+  font-weight: 700;
+  fill: #1c1917;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.clock-meta { display: flex; flex-direction: column; gap: 4px; font-variant-numeric: tabular-nums; }
+.clock-time-row { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 700; }
+.clock-dot {
+  width: 7px; height: 7px; border-radius: 50%; background: #22d3ee;
+  box-shadow: 0 0 8px #22d3ee; animation: pulse 1.8s infinite;
+}
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+.clock-date { color: #dbeaf3; font-size: 11px; }
+
+.timer-strip {
+  display: flex; align-items: center; gap: 6px; margin-top: 2px; padding-top: 5px;
+  border-top: 1px solid rgba(255, 255, 255, 0.18); font-size: 11.5px;
+}
+.timer-readout { font-weight: 800; color: #67e8f9; letter-spacing: 0.4px; min-width: 68px; }
+.timer-btn {
+  padding: 3px 8px; font-size: 10.5px; border-radius: 8px;
+  background: rgba(255, 255, 255, 0.18); color: #fff; box-shadow: none; font-weight: 700;
+}
+.timer-btn.running { background: #f59e0b; color: #1c1917; }
+.timer-btn.reset { background: rgba(0, 0, 0, 0.25); color: #e2e8f0; }
+
+/* Language Switcher */
+.lang-switch {
+  display: inline-flex; background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 99px; padding: 3px;
+  margin-inline-start: auto;
+}
+.lang-switch button {
+  background: transparent; color: #dce9f2; border: 0; border-radius: 99px;
+  padding: 5px 11px; font-size: 12px; font-weight: 700; box-shadow: none; cursor: pointer;
+}
+.lang-switch button.active { background: #fff; color: var(--navy); box-shadow: 0 2px 6px rgba(0,0,0,0.18); }
+
+main { max-width: 780px; margin: auto; padding: 14px 14px 96px; }
+
+.card {
+  background: var(--surface); border: 1px solid rgba(226, 232, 240, 0.8);
+  border-radius: var(--radius); padding: 16px; margin: 13px 0; box-shadow: var(--shadow-md);
+}
+h2 { font-size: 17px; margin: 2px 0 12px; color: var(--navy); font-weight: 750; }
+h3 { font-size: 15px; margin: 12px 0 8px; color: var(--navy); }
+.muted { color: var(--muted); font-size: 12.5px; }
+
+/* Account Owner Banner on Home */
+.account-banner {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  background: linear-gradient(135deg, #f0faf7, #eef5fb);
+  border: 1px solid #ccebe3; border-radius: 15px; padding: 11px 14px; margin-bottom: 12px;
+}
+.account-owner { display: flex; align-items: center; gap: 10px; }
+.account-avatar {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--navy), var(--teal));
+  color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px;
+}
+
+/* Install Banner */
+.install-banner {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  background: #fef3c7; border: 1px solid #fde68a; color: #78350f;
+  border-radius: 14px; padding: 10px 14px; margin-bottom: 12px; font-size: 12.5px;
+}
+
+/* Date Picker / History Bar */
+.date-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  background: #f4f8fb; border: 1px solid var(--line); border-radius: 14px; padding: 10px; margin-bottom: 14px;
+}
+.date-bar input[type="date"] {
+  width: auto; flex: 1 1 140px; margin: 0; padding: 8px 10px; font-size: 13px; border-radius: 10px; background: #fff;
+}
+.chip-btn {
+  padding: 8px 12px; font-size: 12px; border-radius: 10px;
+  background: #fff; color: var(--navy); border: 1px solid var(--line); box-shadow: var(--shadow-sm); font-weight: 650;
+}
+.chip-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+.stats, .grid, .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.history-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.history-actions button { min-height: 52px; }
+.history-actions button:last-child { grid-column: 1 / -1; }
+
+.stat {
+  background: linear-gradient(145deg, #f8fbfd, #eef5f9); border: 1px solid #e3edf3;
+  border-radius: 14px; padding: 12px; font-size: 12.5px; color: var(--muted);
+}
+.stat b { display: block; font-size: 19px; margin-top: 4px; color: var(--navy); font-variant-numeric: tabular-nums; }
+.stat.accent-teal { background: linear-gradient(145deg, #ecfbf7, #e0f5ef); border-color: #cbeee4; }
+.stat.accent-teal b { color: var(--teal-dark); }
+
+/* Customer Avatar & Net Badge */
+.cust-row { display: flex; align-items: center; gap: 10px; }
+.cust-avatar {
+  width: 46px; height: 46px; border-radius: 50%; object-fit: cover; flex: 0 0 46px;
+  border: 2px solid #ccebe3; background: #e2e8f0;
+  display: flex; align-items: center; justify-content: center; font-weight: 800; color: var(--navy);
+}
+.profile-photo-wrap { display: flex; align-items: center; gap: 12px; margin: 10px 0; flex-wrap: wrap; }
+.profile-photo-lg {
+  width: 72px; height: 72px; border-radius: 50%; object-fit: cover;
+  border: 3px solid var(--teal); background: #e2e8f0;
+  display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 800; color: var(--navy);
+}
+.badge-net {
+  display: inline-block; padding: 3px 8px; border-radius: 99px; font-size: 11px; font-weight: 700;
+}
+.badge-recv { background: #dcfce7; color: #166534; }
+.badge-pay { background: #fee2e2; color: #991b1b; }
+.badge-clear { background: #f1f5f9; color: #475569; }
+
+/* Voice Note Recorder Box */
+.voice-box {
+  background: #f4f8fb; border: 1px dashed #cbd5e1; border-radius: 14px; padding: 12px; margin: 4px 0 14px;
+}
+.voice-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.voice-btn { padding: 8px 12px; font-size: 12.5px; border-radius: 10px; box-shadow: none; }
+.voice-btn.rec { background: linear-gradient(135deg, #ef4444, #dc2626); color: #fff; }
+.voice-btn.stop { background: var(--navy); color: #fff; }
+.voice-btn.del { background: #fee2e2; color: #b91c1c; }
+.voice-status { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.voice-status.recording { color: var(--danger); font-weight: 700; }
+.voice-audio { width: 100%; height: 36px; margin-top: 8px; }
+.voice-chip {
+  margin-top: 6px; background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 10px; padding: 6px 8px;
+}
+.voice-chip-label { font-size: 11px; color: #0369a1; font-weight: 700; margin-bottom: 4px; }
+
+button {
+  border: 0; border-radius: 13px; padding: 12px 14px;
+  background: linear-gradient(135deg, #13b193, var(--teal-dark)); color: #fff;
+  font: inherit; font-weight: 650; box-shadow: 0 5px 14px rgba(14, 159, 132, 0.25);
+  transition: transform 0.14s, filter 0.14s; cursor: pointer;
+}
+button:active { transform: scale(0.97); filter: brightness(0.95); }
+button.alt { background: linear-gradient(135deg, #edf3f8, #e1ebf2); color: var(--navy); box-shadow: none; }
+button.sm { padding: 6px 10px; font-size: 12px; border-radius: 9px; box-shadow: none; }
+button.wa { background: linear-gradient(135deg, #25d366, #128c7e); color: #fff; box-shadow: none; }
+button.danger { background: #fee2e2; color: #991b1b; box-shadow: none; }
+
+input, textarea, select {
+  width: 100%; padding: 11px 12px; margin: 5px 0 12px; border: 1px solid #d7e2ea;
+  border-radius: 12px; font: inherit; background: #fff; color: var(--ink); outline: none;
+}
+input:focus, textarea:focus, select:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(14, 159, 132, 0.16); }
+label { font-size: 13px; color: #475569; font-weight: 500; }
+.hidden { display: none !important; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.item { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.item:last-child { border-bottom: 0; }
+.item-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+.profileBox {
+  background: linear-gradient(140deg, #f0faf7, #f4f8fc); border: 1px solid #d8ede7;
+  border-radius: 16px; padding: 14px; margin-top: 10px;
+}
+
+nav {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(14px);
+  display: flex; justify-content: space-around; padding: 8px 4px calc(8px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line); z-index: 10;
+}
+nav button { background: transparent; color: var(--navy); box-shadow: none; font-size: 11.5px; padding: 6px 10px; border-radius: 12px; }
+nav button.active { background: var(--mint); color: var(--teal-dark); }
+footer { text-align: center; color: var(--muted); font-size: 11px; padding: 12px; }
+.empty { text-align: center; padding: 20px 12px; color: var(--muted); font-size: 13px; }
+
+/* === V7 PRO RECEIPT & LEGENDARY POLISH === */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(7, 20, 34, 0.72);
+  backdrop-filter: blur(8px);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  overflow-y: auto;
+}
+.modal-sheet {
+  background: #fff;
+  border-radius: 24px;
+  max-width: 440px;
+  width: 100%;
+  padding: 16px;
+  box-shadow: 0 28px 65px rgba(0, 0, 0, 0.42);
+  animation: modalPop 0.22s ease-out;
+}
+@keyframes modalPop {
+  from { opacity: 0; transform: scale(0.94) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.receipt-preview-wrap {
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid #d5e1ea;
+  box-shadow: 0 12px 28px rgba(11, 34, 57, 0.14);
+  background: #f8fafc;
+}
+#receiptCanvas {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.receipt-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+.receipt-actions button.full {
+  grid-column: 1 / -1;
+}
+button.receipt-btn {
+  background: linear-gradient(135deg, #0b2239, #134e6f);
+  color: #fff;
+  box-shadow: none;
+}
+button.gold-btn {
+  background: linear-gradient(135deg, #d4a017, #b8860b);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(184, 134, 11, 0.28);
+}
+.header-top .brand-badge {
+  background: linear-gradient(135deg, #f6d365, #d4a017);
+  color: #0b2239;
+  box-shadow: 0 2px 8px rgba(212, 160, 23, 0.35);
+}
+.card {
+  border: 1px solid rgba(203, 213, 225, 0.72);
+  box-shadow: 0 12px 32px rgba(11, 34, 57, 0.08);
+}
+.stat b { letter-spacing: -0.3px; }
+
+
+/* === V8 LEGEND UI, THEMES, PRIVACY MODE, STORY CARDS & AUDIT === */
+:root[data-theme="obsidian"] {
+  --navy: #090d16;
+  --navy-mid: #141c2f;
+  --teal: #e5b94c;
+  --teal-dark: #c4952a;
+  --mint: rgba(229, 185, 76, 0.16);
+  --bg: #0b101b;
+  --surface: #121a2b;
+  --ink: #f1f5f9;
+  --muted: #94a3b8;
+  --line: #233049;
+}
+:root[data-theme="swiss"] {
+  --navy: #111827;
+  --navy-mid: #1f2937;
+  --teal: #0f766e;
+  --teal-dark: #115e59;
+  --mint: #f0fdfa;
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --ink: #0f172a;
+  --muted: #64748b;
+  --line: #e2e8f0;
+}
+:root[data-theme="obsidian"] body {
+  background: radial-gradient(circle at top right, rgba(229,185,76,0.14) 0%, #0b101b 55%, #070a12 100%);
+}
+:root[data-theme="swiss"] body {
+  background: #f8fafc;
+}
+:root[data-theme="obsidian"] .card,
+:root[data-theme="obsidian"] nav,
+:root[data-theme="obsidian"] .modal-sheet {
+  background: #121a2b;
+  border-color: #233049;
+  color: #f1f5f9;
+}
+:root[data-theme="obsidian"] input,
+:root[data-theme="obsidian"] textarea,
+:root[data-theme="obsidian"] select,
+:root[data-theme="obsidian"] .date-bar,
+:root[data-theme="obsidian"] .voice-box {
+  background: #0d1322;
+  color: #f1f5f9;
+  border-color: #2a3a57;
+}
+:root[data-theme="obsidian"] .stat {
+  background: linear-gradient(145deg, #162036, #101829);
+  border-color: #263552;
+  color: #94a3b8;
+}
+:root[data-theme="obsidian"] .stat b,
+:root[data-theme="obsidian"] h2,
+:root[data-theme="obsidian"] h3 {
+  color: #f8fafc;
+}
+:root[data-theme="obsidian"] button.alt,
+:root[data-theme="obsidian"] .chip-btn {
+  background: #1b2740;
+  color: #e2e8f0;
+  border-color: #2e4063;
+}
+
+.privacy-blur .blur-val {
+  filter: blur(7px);
+  user-select: none;
+  transition: filter 0.2s ease;
+}
+.blur-val { transition: filter 0.2s ease; }
+
+.v8-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.theme-pill {
+  padding: 6px 10px;
+  font-size: 11.5px;
+  border-radius: 99px;
+  background: rgba(255,255,255,0.85);
+  color: var(--navy);
+  border: 1px solid var(--line);
+  box-shadow: none;
+  font-weight: 700;
+}
+.theme-pill.active {
+  background: linear-gradient(135deg, #f6d365, #d4a017);
+  color: #0b2239;
+  border-color: transparent;
+}
+
+/* Story Cards Strip */
+.story-strip {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 4px 2px 10px;
+  scrollbar-width: thin;
+}
+.story-card {
+  flex: 0 0 156px;
+  border-radius: 16px;
+  padding: 12px;
+  background: linear-gradient(155deg, var(--navy), var(--navy-mid));
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(11,34,57,0.16);
+  cursor: pointer;
+  transition: transform 0.16s ease;
+  border: 1px solid rgba(246,211,101,0.28);
+}
+.story-card:hover { transform: translateY(-2px); }
+.story-card small { color: #f6d365; font-weight: 700; font-size: 10.5px; display: block; }
+.story-card b { display: block; font-size: 15px; margin-top: 4px; }
+.story-card span { font-size: 11.5px; color: #cbd5e1; display: block; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.audit-box {
+  background: rgba(148,163,184,0.1);
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+  padding: 10px 12px;
+  margin-top: 10px;
+  font-size: 12px;
+}
+.closing-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: #dcfce7;
+  color: #166534;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+
+/* === V9 VIP LOCK SCREEN, STATEMENT MODAL, CUSTOMER EDIT/DELETE & LUXURY POLISH === */
+.lock-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: radial-gradient(circle at top, #173b5e 0%, #091829 65%, #050d17 100%);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.lock-card {
+  width: 100%;
+  max-width: 360px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(246, 211, 101, 0.35);
+  backdrop-filter: blur(16px);
+  border-radius: 28px;
+  padding: 26px 22px;
+  text-align: center;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+}
+.lock-dots {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 18px 0 22px;
+}
+.lock-dot {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 2px solid #f6d365;
+  background: transparent;
+  transition: all 0.15s ease;
+}
+.lock-dot.filled {
+  background: #f6d365;
+  box-shadow: 0 0 12px rgba(246, 211, 101, 0.7);
+}
+.pin-pad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.pin-key {
+  height: 54px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 19px;
+  font-weight: 700;
+  box-shadow: none;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.pin-key:active { background: rgba(246, 211, 101, 0.28); }
+.security-box {
+  background: rgba(148, 163, 184, 0.09);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 12px;
+  margin-top: 12px;
+}
+.filter-chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.cust-edit-box {
+  background: rgba(14, 159, 132, 0.07);
+  border: 1px solid rgba(14, 159, 132, 0.25);
+  border-radius: 16px;
+  padding: 12px;
+  margin-top: 10px;
+}
+
+
+/* === V10 ZERO-DEFECT VIP POLISH === */
+.toast-container {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3000;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(92vw, 420px);
+  pointer-events: none;
+}
+.toast-item {
+  background: #0b2239;
+  color: #fff;
+  border: 1px solid rgba(246, 211, 101, 0.45);
+  border-radius: 14px;
+  padding: 11px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.toast-item.show { opacity: 1; transform: translateY(0); }
+.confirm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2500;
+  background: rgba(7, 20, 34, 0.68);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+.confirm-card {
+  width: 100%;
+  max-width: 380px;
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 22px;
+  padding: 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+  border: 1px solid var(--line);
+}
+
+</style>
+</head>
+<body>
+
+<div id="toastContainer" class="toast-container" aria-live="polite"></div>
+<div id="confirmModal" class="confirm-overlay hidden" role="dialog" aria-modal="true">
+  <div class="confirm-card">
+    <h3 id="confirmTitle" style="margin:0 0 8px">تصدیق</h3>
+    <p id="confirmMessage" class="muted" style="margin:0 0 14px;font-size:13.5px"></p>
+    <input id="confirmInput" class="hidden" style="margin-bottom:14px">
+    <div class="row" style="justify-content:flex-end">
+      <button type="button" class="alt sm" id="confirmCancelBtn">منسوخ</button>
+      <button type="button" class="gold-btn sm" id="confirmOkBtn">ٹھیک ہے</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- V9 Optional Startup PIN Lock Screen -->
+<div id="lockScreen" class="lock-overlay hidden" role="dialog" aria-modal="true">
+  <div class="lock-card">
+    <div style="font-size:34px">🔐</div>
+    <h2 style="color:#f6d365;margin:6px 0 2px">HISABGO VIP LOCK</h2>
+    <div class="muted" id="lockOwnerSub" style="color:#cbd5e1"></div>
+    <div class="lock-dots" id="lockDots">
+      <span class="lock-dot"></span><span class="lock-dot"></span><span class="lock-dot"></span><span class="lock-dot"></span>
+    </div>
+    <div class="pin-pad">
+      <button type="button" class="pin-key" onclick="pressPin('1')">1</button>
+      <button type="button" class="pin-key" onclick="pressPin('2')">2</button>
+      <button type="button" class="pin-key" onclick="pressPin('3')">3</button>
+      <button type="button" class="pin-key" onclick="pressPin('4')">4</button>
+      <button type="button" class="pin-key" onclick="pressPin('5')">5</button>
+      <button type="button" class="pin-key" onclick="pressPin('6')">6</button>
+      <button type="button" class="pin-key" onclick="pressPin('7')">7</button>
+      <button type="button" class="pin-key" onclick="pressPin('8')">8</button>
+      <button type="button" class="pin-key" onclick="pressPin('9')">9</button>
+      <button type="button" class="pin-key" onclick="clearPinInput()" style="font-size:13px">CLR</button>
+      <button type="button" class="pin-key" onclick="pressPin('0')">0</button>
+      <button type="button" class="pin-key" onclick="backspacePin()" style="font-size:14px">⌫</button>
+    </div>
+    <div id="lockError" class="muted" style="color:#fca5a5;margin-top:10px;min-height:18px"></div>
+  </div>
+</div>
+
+
+<header>
+  <div class="header-top">
+    <div class="brand-group">
+      <div class="brand-title">
+        <span>HISABGO</span>
+        <span class="brand-badge">360°</span>
+      </div>
+      <small id="hdrSub">Smart Business 360</small>
+    </div>
+    <div class="lang-switch" role="group" aria-label="Language switcher">
+      <button id="btnEn" onclick="setLang('en')">EN</button>
+      <button id="btnUr" class="active" onclick="setLang('ur')">اردو</button>
+    </div>
+  </div>
+  <div class="header-controls">
+    <div class="clock-widget" id="liveClockBadge" aria-live="off">
+      <div class="roman-clock-wrap" title="Roman Wall Clock">
+        <svg class="roman-clock-svg" viewBox="0 0 100 100" aria-label="Analog Roman Clock">
+          <circle cx="50" cy="50" r="47" fill="none" stroke="#1c1917" stroke-width="3.2"/>
+          <circle cx="50" cy="50" r="35.5" fill="none" stroke="#1c1917" stroke-width="1.3"/>
+          <line x1="50" y1="14.5" x2="50" y2="85.5" stroke="#1c1917" stroke-width="1"/>
+          <line x1="14.5" y1="50" x2="85.5" y2="50" stroke="#1c1917" stroke-width="1"/>
+          <text x="50" y="9.5" class="roman-numeral">XII</text>
+          <text x="71" y="15" class="roman-numeral">I</text>
+          <text x="86" y="30" class="roman-numeral">II</text>
+          <text x="91.5" y="50.5" class="roman-numeral">III</text>
+          <text x="86" y="71" class="roman-numeral">IV</text>
+          <text x="71" y="86" class="roman-numeral">V</text>
+          <text x="50" y="91.5" class="roman-numeral">VI</text>
+          <text x="29" y="86" class="roman-numeral">VII</text>
+          <text x="14" y="71" class="roman-numeral">VIII</text>
+          <text x="8.5" y="50.5" class="roman-numeral">IX</text>
+          <text x="14" y="30" class="roman-numeral">X</text>
+          <text x="29" y="15" class="roman-numeral">XI</text>
+          <line id="hourHand" x1="50" y1="50" x2="50" y2="27" stroke="#1c1917" stroke-width="3.4" stroke-linecap="round"/>
+          <line id="minuteHand" x1="50" y1="50" x2="50" y2="18" stroke="#1c1917" stroke-width="2.4" stroke-linecap="round"/>
+          <line id="secondHand" x1="50" y1="56" x2="50" y2="14" stroke="#b91c1c" stroke-width="1.3" stroke-linecap="round"/>
+          <circle cx="50" cy="50" r="4.3" fill="#1c1917"/>
+          <circle cx="50" cy="50" r="1.6" fill="#b91c1c"/>
+        </svg>
+      </div>
+      <div class="clock-meta">
+        <div class="clock-time-row">
+          <span class="clock-dot"></span>
+          <span id="liveTime">--:--:--</span>
+        </div>
+        <span class="clock-date" id="liveDate">---</span>
+        <div class="timer-strip">
+          <span id="lblTimerTag" class="muted" style="color:#e2e8f0">Timer</span>
+          <span class="timer-readout" id="timerDisplay">00:00:00</span>
+          <button type="button" class="timer-btn" id="btnTimerToggle" onclick="toggleTimer()">Start</button>
+          <button type="button" class="timer-btn reset" id="btnTimerReset" onclick="resetTimer()">Reset</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="home">
+  <div id="installBanner" class="install-banner hidden">
+    <span id="lblInstallText">ایپ کو ہوم اسکرین پر انسٹال کریں</span>
+    <button type="button" class="sm" id="btnInstallApp" onclick="installPWA()">Install</button>
+  </div>
+
+  <!-- V8 Theme Switcher & Privacy Mode -->
+  <div class="v8-toolbar">
+    <button type="button" class="theme-pill active" id="thNavy" onclick="setTheme('navy')">Navy Gold</button>
+    <button type="button" class="theme-pill" id="thObsidian" onclick="setTheme('obsidian')">Dark Luxury</button>
+    <button type="button" class="theme-pill" id="thSwiss" onclick="setTheme('swiss')">Swiss Minimal</button>
+    <button type="button" class="theme-pill" id="btnPrivacy" onclick="togglePrivacyMode()" style="margin-inline-start:auto">👁️ Privacy</button>
+  </div>
+
+  <!-- Story Cards Strip -->
+  <div class="story-strip" id="storyCards"></div>
+
+  <!-- Account Owner Name on Home -->
+  <div class="account-banner">
+    <div class="account-owner">
+      <div class="account-avatar" id="ownerAvatar">H</div>
+      <div>
+        <div class="muted" id="lblAccountTag">اکاؤنٹ برائے</div>
+        <b id="ownerNameDisplay" style="font-size:15px;color:var(--navy)">میرا کاروبار</b>
+      </div>
+    </div>
+    <button type="button" class="alt sm" id="btnEditOwner" onclick="editAccountOwner()">نام بدلیں</button>
+  </div>
+
+  <div class="card">
+    <div class="row" style="margin-bottom:8px">
+      <div class="muted" id="lblSummaryTitle">کاروباری خلاصہ</div>
+      <span class="muted" id="selectedDateLabel" style="font-weight:600;color:var(--teal-dark)"></span>
+    </div>
+
+    <div class="date-bar">
+      <button type="button" class="chip-btn active" id="chipToday" onclick="selectDateOffset(0)">آج</button>
+      <button type="button" class="chip-btn" id="chipYesterday" onclick="selectDateOffset(-1)">کل</button>
+      <input type="date" id="historyDatePicker" onchange="onPickHistoryDate(this.value)">
+    </div>
+
+    <div class="stats">
+      <div class="stat"><span id="lblGiven">ادھار دیا</span><b id="sumGiven" class="blur-val">Rs. 0</b></div>
+      <div class="stat"><span id="lblTaken">ادھار لیا</span><b id="sumTaken" class="blur-val">Rs. 0</b></div>
+      <div class="stat accent-teal"><span id="lblReceivable">وصول کرنا ہے</span><b id="sumReceivable" class="blur-val">Rs. 0</b></div>
+      <div class="stat"><span id="lblPayable">ادا کرنا ہے</span><b id="sumPayable" class="blur-val">Rs. 0</b></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 id="lblTxHistory">لین دین کی ہسٹری</h2>
+    <div class="history-actions">
+      <button onclick="openHistory('given')" id="btnHistGiven">ادھار دیا</button>
+      <button class="alt" onclick="openHistory('taken')" id="btnHistTaken">ادھار لیا</button>
+      <button onclick="openHistory('received')" id="btnHistReceived">رقم وصول کی</button>
+      <button class="alt" onclick="openHistory('paid')" id="btnHistPaid">رقم ادا کی</button>
+      <button onclick="openHistory('sale')" id="btnHistSale">فروخت / نقد سیل</button>
+    </div>
+    <p class="muted" id="lblHistHint" style="margin-bottom:0">کسی بھی آپشن پر کلک کریں اور اس کی مکمل ہسٹری دیکھیں۔</p>
+  </div>
+
+  <div class="card">
+    <h2 id="lblQuickActions">فوری کام</h2>
+    <div class="actions">
+      <button onclick="newCustomer()" id="btnNewCust">＋ نیا کسٹمر</button>
+      <button onclick="newEntry()" id="btnNewEntry">＋ نئی انٹری</button>
+      <button class="alt" onclick="show('orders')" id="btnOrders">آرڈرز</button>
+      <button class="alt" onclick="show('expenses')" id="btnExpenses">اخراجات</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <h2 id="lblRecent" style="margin-bottom:6px">منتخب تاریخ کے لین دین</h2>
+      <span class="muted" id="recentCount"></span>
+    </div>
+    <div id="recent" class="muted"></div>
+  </div>
+  <div class="card">
+    <div class="row">
+      <h2 id="lblDayClosing" style="margin:0">ڈے اینڈ کلوزنگ (روزنامچہ)</h2>
+      <span id="closingStatusBadge" class="closing-badge hidden">Locked</span>
+    </div>
+    <p class="muted" id="lblClosingDesc">دن کے آخر میں کیش سیل، ادھار، اخراجات اور نیٹ بیلنس کا اسنیپ شاٹ محفوظ کریں۔</p>
+    <div class="row" style="margin-top:8px">
+      <button type="button" class="gold-btn" id="btnDayClose" onclick="closeDaySnapshot()">🔒 دن بند کریں (Close Day)</button>
+      <button type="button" class="alt" id="btnToggleAudit" onclick="toggleAuditDrawer()">📜 آڈٹ لاگ</button>
+    </div>
+    <div id="closingSummary" class="audit-box hidden"></div>
+    <div id="auditDrawer" class="audit-box hidden"></div>
+  </div>
+</section>
+
+<section id="customers" class="hidden">
+  <div class="row"><h2 id="lblCustTitle">کسٹمرز</h2><button onclick="newCustomer()" id="btnAddCust">＋ شامل کریں</button></div>
+  <input id="customerSearch" placeholder="نام یا فون نمبر تلاش کریں" oninput="renderCustomers()">
+  <div class="filter-chips">
+    <button type="button" class="chip-btn active" id="cfAll" onclick="setCustFilter('all')">سب</button>
+    <button type="button" class="chip-btn" id="cfRecv" onclick="setCustFilter('recv')">وصولی والے</button>
+    <button type="button" class="chip-btn" id="cfPay" onclick="setCustFilter('pay')">ادائیگی والے</button>
+  </div>
+  <div class="card" id="customerList"></div>
+  <div class="card hidden" id="customerProfile"></div>
+</section>
+
+<section id="credit" class="hidden">
+  <div class="row"><h2 id="creditTitle">ادھار</h2><button class="alt" onclick="show('home')" id="btnBackCredit">واپس</button></div>
+  <div class="stats">
+    <div class="stat"><span id="lblCreditTotal">کل رقم</span><b id="creditTotal">Rs. 0</b></div>
+    <div class="stat"><span id="lblCreditBal">باقی رقم</span><b id="creditBalance">Rs. 0</b></div>
+  </div>
+  <input id="creditSearch" placeholder="نام یا فون نمبر تلاش کریں" oninput="renderCredit()">
+  <div class="card" id="creditList"></div>
+</section>
+
+<section id="categoryHistory" class="hidden">
+  <div class="row"><h2 id="historyTitle">لین دین کی ہسٹری</h2><button class="alt" onclick="show('home')" id="btnBackHist">واپس</button></div>
+  <div class="card">
+    <div class="stats">
+      <div class="stat"><span id="lblHistCount">کل ریکارڈ</span><b id="historyCount">0</b></div>
+      <div class="stat"><span id="lblHistTotal">کل رقم</span><b id="historyTotal">Rs. 0</b></div>
+    </div>
+    <div id="historyList"></div>
+  </div>
+</section>
+
+<section id="entry" class="hidden">
+  <h2 id="lblNewEntryTitle">نئی حساب انٹری</h2>
+  <div class="card">
+    <input type="hidden" id="editTxId">
+    <label id="lblEntryCust">کسٹمر / فریق</label><select id="entryCustomer"></select>
+    <label id="lblEntryKind">انٹری کی قسم</label>
+    <select id="entryKind">
+      <option value="given">ادھار دیا / سامان دیا</option>
+      <option value="received">رقم وصول کی</option>
+      <option value="taken">ادھار لیا</option>
+      <option value="paid">رقم ادا کی</option>
+      <option value="sale">فروخت / نقد سیل</option>
+    </select>
+    <label id="lblEntryAmt">رقم</label><input id="entryAmount" type="number" min="1" placeholder="5000">
+    <label id="lblEntryDate">تاریخ</label><input id="entryDate" type="date">
+    <label id="lblEntryNote">تفصیل / سامان</label><textarea id="entryNote" placeholder="Details / Note"></textarea>
+
+    <label id="lblEntryVoice">وائس نوٹ (اختیاری)</label>
+    <div class="voice-box" id="entryVoiceBox">
+      <div class="voice-controls">
+        <button type="button" class="voice-btn rec" id="entryRecBtn" onclick="startVoiceRecording('entry')">🎤 ریکارڈ کریں</button>
+        <button type="button" class="voice-btn stop hidden" id="entryStopBtn" onclick="stopVoiceRecording('entry')">⏹ روکیں</button>
+        <button type="button" class="voice-btn del hidden" id="entryDelBtn" onclick="clearVoiceNote('entry')">🗑 حذف کریں</button>
+        <span class="voice-status" id="entryVoiceStatus">کوئی وائس نوٹ نہیں</span>
+      </div>
+      <audio id="entryVoicePreview" class="voice-audio hidden" controls></audio>
+    </div>
+
+    <button onclick="saveEntry()" id="btnSaveEntry">انٹری محفوظ کریں</button>
+  </div>
+</section>
+
+<section id="orders" class="hidden">
+  <div class="row"><h2 id="lblOrdersTitle">آرڈرز</h2><button type="button" class="chip-btn" id="btnFilterOrders" onclick="toggleOrdersFilter()">تاریخ فلٹر: آن</button></div>
+  <div class="card">
+    <label id="lblOrdCust">کسٹمر</label><select id="orderCustomer"></select>
+    <label id="lblOrdDesc">آرڈر کی تفصیل</label><input id="orderDesc">
+    <label id="lblOrdTotal">کل قیمت</label><input id="orderTotal" type="number">
+    <label id="lblOrdAdv">ایڈوانس</label><input id="orderAdvance" type="number">
+    <label id="lblOrdDate">ڈیلیوری تاریخ</label><input id="orderDate" type="date">
+    <button onclick="saveOrder()" id="btnSaveOrder">آرڈر محفوظ کریں</button>
+  </div>
+  <div class="card" id="orderList"></div>
+</section>
+
+<section id="expenses" class="hidden">
+  <div class="row"><h2 id="lblExpTitle">اخراجات</h2><button type="button" class="chip-btn" id="btnFilterExpenses" onclick="toggleExpensesFilter()">تاریخ فلٹر: آن</button></div>
+  <div class="card">
+    <input id="expenseName" placeholder="خرچے کی تفصیل">
+    <input id="expenseAmount" type="number" placeholder="رقم">
+    <button onclick="saveExpense()" id="btnSaveExp">خرچہ محفوظ کریں</button>
+  </div>
+  <div class="card" id="expenseList"></div>
+</section>
+
+<section id="reports" class="hidden">
+  <h2 id="lblRepTitle">رپورٹس</h2>
+  <div class="card" id="report"></div>
+  <div class="card row">
+    <button class="alt" onclick="exportData()" id="btnExport">مکمل بیک اپ (آڈیو سمیت)</button>
+    <button class="alt" onclick="triggerImportData()" id="btnImport">بیک اپ لوڈ کریں (JSON)</button>
+    <input type="file" id="importFileInput" accept="application/json" class="hidden" onchange="importData(this)">
+  </div>
+  <div class="card security-box">
+    <div class="row">
+      <div>
+        <b id="lblPinTitle">اسٹارٹنگ پن لاک (اختیاری)</b>
+        <div class="muted" id="lblPinStatus">ابھی بند ہے — ایپ کھلتے ہی پن نہیں مانگے گا</div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button type="button" class="gold-btn sm" onclick="setupOrChangePin()" id="btnSetPin">پن سیٹ / بدلیں</button>
+        <button type="button" class="danger sm" onclick="disablePinLock()" id="btnDisablePin">لاک بند کریں</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<nav>
+  <button class="active" data-tab="home" onclick="show('home')">⌂<br><span id="navHome">ہوم</span></button>
+  <button data-tab="customers" onclick="show('customers')">♙<br><span id="navCust">کسٹمرز</span></button>
+  <button data-tab="entry" onclick="newEntry()">＋<br><span id="navEntry">حساب</span></button>
+  <button data-tab="reports" onclick="show('reports')">▥<br><span id="navRep">رپورٹس</span></button>
+  <button data-tab="orders" onclick="show('orders')">☷<br><span id="navMore">مزید</span></button>
+</nav>
+
+
+<!-- V7 Beautiful Printable/Downloadable Receipt Modal -->
+<div id="receiptModal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+  <div class="modal-sheet">
+    <div class="row" style="margin-bottom:10px">
+      <h2 id="lblReceiptModalTitle" style="margin:0">پروفیشنل رسید تیار ہے</h2>
+      <button type="button" class="alt sm" onclick="closeReceiptModal()" id="btnCloseReceipt">بند کریں</button>
+    </div>
+    <div class="receipt-preview-wrap">
+      <canvas id="receiptCanvas" width="900" height="1260"></canvas>
+    </div>
+    <div class="receipt-actions">
+      <button type="button" class="gold-btn full" onclick="downloadReceiptImage()" id="btnDownloadReceipt">📥 گیلری / البم میں ڈاؤن لوڈ کریں (PNG)</button>
+      <button type="button" class="wa" onclick="shareReceiptToWhatsApp()" id="btnShareReceiptWa">💬 WhatsApp پر بھیجیں</button>
+      <button type="button" class="alt" onclick="shareReceiptImage()" id="btnShareReceiptImg">📤 شیئر / سیو</button>
+    </div>
+  </div>
+</div>
+
+<footer id="footerText">HisabGo · Version 10 VIP Final · ڈیٹا اسی ڈیوائس کے براؤزر میں محفوظ ہے</footer>
+
+<script>
+const STORE = 'sb360_v3_data';
+const LANG_KEY = 'hisabgo_lang';
+const OWNER_KEY = 'hisabgo_owner_name';
+
+let db;
+try {
+  db = JSON.parse(localStorage.getItem(STORE) || '{"customers":[],"transactions":[],"orders":[],"expenses":[]}');
+} catch (e) {
+  db = { customers: [], transactions: [], orders: [], expenses: [] };
+}
+db.customers = db.customers || [];
+db.transactions = db.transactions || [];
+db.orders = db.orders || [];
+db.expenses = db.expenses || [];
+
+let lang = localStorage.getItem(LANG_KEY) || 'ur';
+let ownerName = localStorage.getItem(OWNER_KEY) || (lang === 'ur' ? 'میرا کاروبار' : 'My Business');
+let selectedDate = toYMD(new Date());
+let filterOrdersByDate = true;
+let filterExpensesByDate = true;
+let clockTimer = null;
+let deferredInstallPrompt = null;
+
+/* Timer state */
+let timerElapsedMs = 0, timerRunning = false, timerLastTick = null;
+
+/* Voice Note state */
+const voiceState = {
+  entry: { audioId: null, data: null, duration: 0, recorder: null, chunks: [], stream: null, startAt: 0, tick: null },
+  profile: { audioId: null, data: null, duration: 0, recorder: null, chunks: [], stream: null, startAt: 0, tick: null }
+};
+
+/* IndexedDB Audio Store */
+const audioCache = new Map();
+let idbPromise = null;
+function openAudioDB() {
+  if (idbPromise) return idbPromise;
+  idbPromise = new Promise((resolve) => {
+    if (!('indexedDB' in window)) return resolve(null);
+    const req = indexedDB.open('hisabgo_audio_db', 1);
+    req.onupgradeneeded = () => {
+      const idb = req.result;
+      if (!idb.objectStoreNames.contains('voices')) idb.createObjectStore('voices', { keyPath: 'id' });
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => resolve(null);
+  });
+  return idbPromise;
+}
+async function saveAudioBlob(id, dataUrl, duration) {
+  audioCache.set(id, dataUrl);
+  const idb = await openAudioDB();
+  if (!idb) return;
+  return new Promise((resolve) => {
+    const tx = idb.transaction('voices', 'readwrite');
+    tx.objectStore('voices').put({ id, dataUrl, duration, savedAt: Date.now() });
+    tx.oncomplete = () => resolve(true);
+    tx.onerror = () => resolve(false);
+  });
+}
+async function getAudioSrc(tx) {
+  if (tx.audioId && audioCache.has(tx.audioId)) return audioCache.get(tx.audioId);
+  if (tx.audioId) {
+    const idb = await openAudioDB();
+    if (idb) {
+      const val = await new Promise((resolve) => {
+        const req = idb.transaction('voices', 'readonly').objectStore('voices').get(tx.audioId);
+        req.onsuccess = () => resolve(req.result ? req.result.dataUrl : null);
+        req.onerror = () => resolve(null);
+      });
+      if (val) { audioCache.set(tx.audioId, val); return val; }
+    }
+  }
+  return tx.voiceNote || null;
+}
+async function hydrateAudioPlayers(rootEl) {
+  const els = (rootEl || document).querySelectorAll('audio[data-tx-id]');
+  for (const el of els) {
+    if (el.src) continue;
+    const txId = el.getAttribute('data-tx-id');
+    const tx = db.transactions.find(x => x.id === txId);
+    if (!tx) continue;
+    const src = await getAudioSrc(tx);
+    if (src) el.src = src;
+  }
+}
+
+const $ = id => document.getElementById(id);
+const money = n => 'Rs. ' + Number(n || 0).toLocaleString('en-PK');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+function toYMD(d) {
+  const dt = d instanceof Date ? d : new Date(d);
+  return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+}
+const today = () => toYMD(new Date());
+
+function normalizeDateKey(t) {
+  if (t.dateKey && /^\d{4}-\d{2}-\d{2}$/.test(t.dateKey)) return t.dateKey;
+  if (t.date && /^\d{4}-\d{2}-\d{2}$/.test(t.date)) return t.date;
+  if (t.createdAt) { const d = new Date(t.createdAt); if (!isNaN(d)) return toYMD(d); }
+  return today();
+}
+
+const I18N = {
+  ur: {
+    hdrSub: 'Smart Business 360', accountTag: 'اکاؤنٹ برائے', editOwner: 'نام بدلیں',
+    installText: 'ایپ کو ہوم اسکرین پر انسٹال کریں', installBtn: 'انسٹال',
+    today: 'آج', yesterday: 'کل', summaryTitle: 'کاروباری خلاصہ',
+    given: 'ادھار دیا', taken: 'ادھار لیا', receivable: 'وصول کرنا ہے', payable: 'ادا کرنا ہے',
+    txHistory: 'لین دین کی ہسٹری', received: 'رقم وصول کی', paid: 'رقم ادا کی', sale: 'فروخت / نقد سیل',
+    histHint: 'کسی بھی آپشن پر کلک کریں اور اس کی مکمل ہسٹری دیکھیں۔', quickActions: 'فوری کام',
+    newCust: '＋ نیا کسٹمر', newEntry: '＋ نئی انٹری', orders: 'آرڈرز', expenses: 'اخراجات',
+    recent: 'منتخب تاریخ کے لین دین', noTxDay: 'اس تاریخ کو کوئی لین دین درج نہیں ہوا۔',
+    noCust: 'ابھی کوئی کسٹمر نہیں۔', noHist: 'اس قسم کا ابھی کوئی لین دین محفوظ نہیں۔',
+    noOrder: 'ابھی آرڈر نہیں۔', noExp: 'ابھی خرچہ نہیں۔', customers: 'کسٹمرز', add: '＋ شامل کریں',
+    searchPh: 'نام یا فون نمبر تلاش کریں', back: 'واپس', totalAmt: 'کل رقم', balance: 'باقی رقم',
+    totalRec: 'کل ریکارڈ', newEntryTitle: 'نئی حساب انٹری', editEntryTitle: 'انٹری میں تبدیلی',
+    custParty: 'کسٹمر / فریق', entryKind: 'انٹری کی قسم', amount: 'رقم', date: 'تاریخ', note: 'تفصیل / سامان',
+    saveEntry: 'انٹری محفوظ کریں', saveOrder: 'آرڈر محفوظ کریں', saveExp: 'خرچہ محفوظ کریں',
+    reports: 'رپورٹس', exportData: 'ڈیٹا فائل محفوظ کریں', importData: 'بیک اپ لوڈ کریں (JSON)',
+    navHome: 'ہوم', navCust: 'کسٹمرز', navEntry: 'حساب', navRep: 'رپورٹس', navMore: 'مزید',
+    footer: 'HisabGo · Version 10 VIP Final · ڈیٹا اسی ڈیوائس کے براؤزر میں محفوظ ہے', records: 'ریکارڈ',
+    timerTag: 'ٹائمر', start: 'شروع', pause: 'روکیں', reset: 'ری سیٹ',
+    voiceLabel: 'وائس نوٹ (اختیاری)', voiceRec: '🎤 ریکارڈ کریں', voiceStop: '⏹ روکیں',
+    voiceDel: '🗑 حذف کریں', voiceEmpty: 'کوئی وائس نوٹ نہیں', voiceRecording: 'ریکارڈنگ جاری...',
+    voiceAttached: 'وائس نوٹ منسلک', voiceUnsupported: 'اس براؤزر میں مائیک ریکارڈنگ دستیاب نہیں ہے۔',
+    voiceDenied: 'مائیک کی اجازت نہیں ملی۔ HTTPS لنک پر کھول کر permission دیں۔',
+    photoLabel: 'کسٹمر کی تصویر (اختیاری)', waBtn: 'WhatsApp یاددہانی',
+    editBtn: 'ایڈٹ', delBtn: 'ڈیلیٹ', filterOn: 'تاریخ فلٹر: آن', filterAll: 'تمام تاریخیں',
+    receiptBtn: '🧾 رسید',
+    receiptTitle: 'پروفیشنل رسید تیار ہے',
+    downloadReceipt: '📥 گیلری / البم میں ڈاؤن لوڈ کریں (PNG)',
+    shareWaReceipt: '💬 WhatsApp پر بھیجیں',
+    shareImgReceipt: '📤 شیئر / سیو',
+    closeReceipt: 'بند کریں',
+    sendFullReceiptWa: '🧾 مکمل رسید WhatsApp پر بھیجیں',
+    kinds: { given: 'ادھار دیا / سامان دیا', received: 'رقم وصول کی', taken: 'ادھار لیا', paid: 'رقم ادا کی', sale: 'فروخت' }
+  },
+  en: {
+    hdrSub: 'Smart Business 360', accountTag: 'Account for', editOwner: 'Edit Name',
+    installText: 'Install HisabGo on your home screen', installBtn: 'Install',
+    today: 'Today', yesterday: 'Yesterday', summaryTitle: 'Business Summary',
+    given: 'Credit Given', taken: 'Credit Taken', receivable: 'Receivable', payable: 'Payable',
+    txHistory: 'Transaction History', received: 'Payment Received', paid: 'Payment Paid', sale: 'Cash Sale',
+    histHint: 'Tap any option to view its complete history.', quickActions: 'Quick Actions',
+    newCust: '＋ New Customer', newEntry: '＋ New Entry', orders: 'Orders', expenses: 'Expenses',
+    recent: 'Transactions for Selected Date', noTxDay: 'No transactions recorded on this date.',
+    noCust: 'No customers yet.', noHist: 'No transactions saved in this category.',
+    noOrder: 'No orders yet.', noExp: 'No expenses yet.', customers: 'Customers', add: '＋ Add',
+    searchPh: 'Search name or phone', back: 'Back', totalAmt: 'Total Amount', balance: 'Balance',
+    totalRec: 'Total Records', newEntryTitle: 'New Ledger Entry', editEntryTitle: 'Edit Ledger Entry',
+    custParty: 'Customer / Party', entryKind: 'Entry Type', amount: 'Amount', date: 'Date', note: 'Details / Note',
+    saveEntry: 'Save Entry', saveOrder: 'Save Order', saveExp: 'Save Expense',
+    reports: 'Reports', exportData: 'Export Backup File', importData: 'Restore Backup (JSON)',
+    navHome: 'Home', navCust: 'Customers', navEntry: 'Entry', navRep: 'Reports', navMore: 'More',
+    footer: 'HisabGo · Version 10 VIP Final · Data stored locally on this device', records: 'records',
+    timerTag: 'Timer', start: 'Start', pause: 'Pause', reset: 'Reset',
+    voiceLabel: 'Voice Note (Optional)', voiceRec: '🎤 Record', voiceStop: '⏹ Stop',
+    voiceDel: '🗑 Delete', voiceEmpty: 'No voice note attached', voiceRecording: 'Recording...',
+    voiceAttached: 'Voice Note', voiceUnsupported: 'Microphone recording is not supported in this browser.',
+    voiceDenied: 'Microphone permission denied. Open via HTTPS and allow mic.',
+    photoLabel: 'Customer Photo (Optional)', waBtn: 'WhatsApp Reminder',
+    editBtn: 'Edit', delBtn: 'Delete', filterOn: 'Date Filter: ON', filterAll: 'All Dates',
+    receiptBtn: '🧾 Receipt',
+    receiptTitle: 'Professional Receipt Ready',
+    downloadReceipt: '📥 Download to Gallery / Album (PNG)',
+    shareWaReceipt: '💬 Send to WhatsApp',
+    shareImgReceipt: '📤 Share / Save',
+    closeReceipt: 'Close',
+    sendFullReceiptWa: '🧾 Send Full Receipt to WhatsApp',
+    kinds: { given: 'Credit / Goods Given', received: 'Payment Received', taken: 'Credit Taken', paid: 'Payment Paid', sale: 'Sale' }
+  }
+};
+
+function t(key) { return (I18N[lang] && I18N[lang][key]) || I18N.ur[key] || key; }
+function kindName(k) { return (I18N[lang]?.kinds?.[k]) || k; }
+
+/* Account Owner on Home */
+function renderOwnerBanner() {
+  $('ownerNameDisplay').textContent = ownerName;
+  $('ownerAvatar').textContent = (ownerName.trim()[0] || 'H').toUpperCase();
+}
+function editAccountOwner() {
+  const next = prompt(lang === 'ur' ? 'اپنا یا کاروبار کا نام درج کریں:' : 'Enter account / business owner name:', ownerName);
+  if (next && next.trim()) {
+    ownerName = next.trim();
+    localStorage.setItem(OWNER_KEY, ownerName);
+    renderOwnerBanner();
+  }
+}
+
+/* PWA Install Banner */
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  $('installBanner').classList.remove('hidden');
+});
+async function installPWA() {
+  if (!deferredInstallPrompt) return;
+  deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt = null;
+  $('installBanner').classList.add('hidden');
+}
+
+/* Photo compression helper for customer avatar */
+function compressImageFile(file, cb) {
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      const size = 180;
+      canvas.width = size; canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      const minSide = Math.min(img.width, img.height);
+      const sx = (img.width - minSide) / 2, sy = (img.height - minSide) / 2;
+      ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+      cb(canvas.toDataURL('image/jpeg', 0.72));
+    };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+function avatarHtml(c, cls = 'cust-avatar') {
+  if (c && c.photo) return `<img src="${c.photo}" alt="${esc(c.name)}" class="${cls}">`;
+  const ch = esc((c?.name || '?').trim()[0] || '?').toUpperCase();
+  return `<div class="${cls}">${ch}</div>`;
+}
+
+/* Net balance helper */
+function customerNet(id) {
+  const tx = db.transactions.filter(x => x.customer === id);
+  const sum = k => tx.filter(x => x.kind === k).reduce((a, x) => a + Number(x.amount || 0), 0);
+  const recv = Math.max(0, sum('given') - sum('received'));
+  const pay = Math.max(0, sum('taken') - sum('paid'));
+  return { recv, pay, net: recv - pay };
+}
+
+function sendWhatsAppReminder(customerId) {
+  const c = db.customers.find(x => x.id === customerId);
+  if (!c) return;
+  const { recv, pay } = customerNet(customerId);
+  const msg = lang === 'ur'
+    ? `السلام علیکم ${c.name}، ${ownerName} کی طرف سے یاددہانی: وصول کرنا ہے ${money(recv)}، ادا کرنا ہے ${money(pay)}۔`
+    : `Assalam-o-Alaikum ${c.name}, reminder from ${ownerName}: Receivable ${money(recv)}, Payable ${money(pay)}.`;
+  let phone = String(c.phone || '').replace(/[^0-9]/g, '');
+  if (phone.startsWith('0')) phone = '92' + phone.slice(1);
+  const url = phone ? `https://wa.me/${phone}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+  window.open(url, '_blank');
+}
+
+/* Voice Note Helpers */
+function fmtSec(s) {
+  const sec = Math.max(0, Math.floor(s || 0));
+  return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+}
+function renderVoiceChip(tx) {
+  if (!tx.audioId && !tx.voiceNote) return '';
+  const dur = tx.voiceDuration ? ` (${fmtSec(tx.voiceDuration)})` : '';
+  return `<div class="voice-chip"><div class="voice-chip-label">🎤 ${t('voiceAttached')}${dur}</div><audio class="voice-audio" controls preload="metadata" data-tx-id="${esc(tx.id)}" style="margin-top:0"></audio></div>`;
+}
+async function startVoiceRecording(ctx) {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') return alert(t('voiceUnsupported'));
+  const st = voiceState[ctx];
+  const prefix = ctx === 'entry' ? 'entry' : 'profile';
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    st.stream = stream; st.chunks = [];
+    let mimeType = '';
+    if (MediaRecorder.isTypeSupported('audio/webm;codecs=opus')) mimeType = 'audio/webm;codecs=opus';
+    else if (MediaRecorder.isTypeSupported('audio/webm')) mimeType = 'audio/webm';
+    else if (MediaRecorder.isTypeSupported('audio/mp4')) mimeType = 'audio/mp4';
+    const rec = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+    st.recorder = rec; st.startAt = Date.now();
+    rec.ondataavailable = e => { if (e.data && e.data.size > 0) st.chunks.push(e.data); };
+    rec.onstop = () => {
+      const dur = Math.max(1, Math.round((Date.now() - st.startAt) / 1000));
+      const blob = new Blob(st.chunks, { type: rec.mimeType || 'audio/webm' });
+      const reader = new FileReader();
+      reader.onloadend = async () => {
+        const audioId = 'AUD-' + Date.now();
+        await saveAudioBlob(audioId, reader.result, dur);
+        st.audioId = audioId; st.data = reader.result; st.duration = dur;
+        updateVoiceUI(ctx);
+      };
+      reader.readAsDataURL(blob);
+      if (st.stream) { st.stream.getTracks().forEach(tr => tr.stop()); st.stream = null; }
+      if (st.tick) { clearInterval(st.tick); st.tick = null; }
+    };
+    rec.start();
+    const statusEl = $(`${prefix}VoiceStatus`);
+    if (statusEl) { statusEl.classList.add('recording'); statusEl.textContent = `${t('voiceRecording')} 00:00`; }
+    $(`${prefix}RecBtn`)?.classList.add('hidden');
+    $(`${prefix}StopBtn`)?.classList.remove('hidden');
+    $(`${prefix}DelBtn`)?.classList.add('hidden');
+    st.tick = setInterval(() => {
+      const elapsed = Math.floor((Date.now() - st.startAt) / 1000);
+      if (statusEl) statusEl.textContent = `${t('voiceRecording')} ${fmtSec(elapsed)}`;
+      if (elapsed >= 60) stopVoiceRecording(ctx);
+    }, 500);
+  } catch (err) { alert(t('voiceDenied')); }
+}
+function stopVoiceRecording(ctx) {
+  const st = voiceState[ctx];
+  if (st.recorder && st.recorder.state !== 'inactive') st.recorder.stop();
+  if (st.tick) { clearInterval(st.tick); st.tick = null; }
+}
+function clearVoiceNote(ctx) {
+  const st = voiceState[ctx];
+  if (st.recorder && st.recorder.state !== 'inactive') st.recorder.stop();
+  if (st.stream) { st.stream.getTracks().forEach(tr => tr.stop()); st.stream = null; }
+  if (st.tick) { clearInterval(st.tick); st.tick = null; }
+  st.audioId = null; st.data = null; st.duration = 0;
+  updateVoiceUI(ctx);
+}
+function updateVoiceUI(ctx) {
+  const st = voiceState[ctx];
+  const prefix = ctx === 'entry' ? 'entry' : 'profile';
+  const recBtn = $(`${prefix}RecBtn`), stopBtn = $(`${prefix}StopBtn`), delBtn = $(`${prefix}DelBtn`);
+  const statusEl = $(`${prefix}VoiceStatus`), prevEl = $(`${prefix}VoicePreview`);
+  if (!recBtn) return;
+  recBtn.textContent = t('voiceRec'); stopBtn.textContent = t('voiceStop'); delBtn.textContent = t('voiceDel');
+  recBtn.classList.remove('hidden'); stopBtn.classList.add('hidden'); statusEl.classList.remove('recording');
+  if (st.data || st.audioId) {
+    delBtn.classList.remove('hidden');
+    statusEl.textContent = `${t('voiceAttached')} (${fmtSec(st.duration)})`;
+    if (st.data) prevEl.src = st.data;
+    prevEl.classList.remove('hidden');
+  } else {
+    delBtn.classList.add('hidden'); statusEl.textContent = t('voiceEmpty');
+    prevEl.removeAttribute('src'); prevEl.classList.add('hidden');
+  }
+}
+
+/* Clock & Timer */
+function formatTimer(ms) {
+  const totalSec = Math.floor(ms / 1000);
+  return `${String(Math.floor(totalSec / 3600)).padStart(2, '0')}:${String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0')}:${String(totalSec % 60).padStart(2, '0')}`;
+}
+function updateTimerUI() {
+  const current = timerRunning && timerLastTick ? timerElapsedMs + (Date.now() - timerLastTick) : timerElapsedMs;
+  $('timerDisplay').textContent = formatTimer(current);
+  const btn = $('btnTimerToggle');
+  btn.textContent = timerRunning ? t('pause') : t('start');
+  btn.classList.toggle('running', timerRunning);
+  $('btnTimerReset').textContent = t('reset');
+  $('lblTimerTag').textContent = t('timerTag');
+}
+function toggleTimer() {
+  if (timerRunning) { timerElapsedMs += Date.now() - timerLastTick; timerRunning = false; timerLastTick = null; }
+  else { timerRunning = true; timerLastTick = Date.now(); }
+  updateTimerUI();
+}
+function resetTimer() { timerRunning = false; timerLastTick = null; timerElapsedMs = 0; updateTimerUI(); }
+function updateClock() {
+  const now = new Date();
+  const locale = lang === 'ur' ? 'ur-PK' : 'en-PK';
+  $('liveTime').textContent = now.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
+  $('liveDate').textContent = now.toLocaleDateString(locale, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+  const sec = now.getSeconds() + now.getMilliseconds() / 1000;
+  const min = now.getMinutes() + sec / 60;
+  const hr = (now.getHours() % 12) + min / 60;
+  $('secondHand').setAttribute('transform', `rotate(${sec * 6} 50 50)`);
+  $('minuteHand').setAttribute('transform', `rotate(${min * 6} 50 50)`);
+  $('hourHand').setAttribute('transform', `rotate(${hr * 30} 50 50)`);
+  updateTimerUI();
+}
+function startClock() { stopClock(); updateClock(); clockTimer = setInterval(updateClock, 1000); }
+function stopClock() { if (clockTimer) { clearInterval(clockTimer); clockTimer = null; } }
+window.addEventListener('beforeunload', stopClock);
+
+/* Language */
+function setLang(newLang) {
+  lang = newLang === 'en' ? 'en' : 'ur';
+  localStorage.setItem(LANG_KEY, lang);
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ur' ? 'rtl' : 'ltr';
+  $('btnEn').classList.toggle('active', lang === 'en');
+  $('btnUr').classList.toggle('active', lang === 'ur');
+  applyTranslations(); renderOwnerBanner(); updateClock(); updateVoiceUI('entry'); updateVoiceUI('profile');
+  renderHome(); renderCustomers(); renderCredit(); renderReports();
+}
+function applyTranslations() {
+  $('hdrSub').textContent = t('hdrSub'); $('lblAccountTag').textContent = t('accountTag'); $('btnEditOwner').textContent = t('editOwner');
+  $('lblInstallText').textContent = t('installText'); $('btnInstallApp').textContent = t('installBtn');
+  $('chipToday').textContent = t('today'); $('chipYesterday').textContent = t('yesterday');
+  $('lblSummaryTitle').textContent = t('summaryTitle'); $('lblGiven').textContent = t('given'); $('lblTaken').textContent = t('taken');
+  $('lblReceivable').textContent = t('receivable'); $('lblPayable').textContent = t('payable'); $('lblTxHistory').textContent = t('txHistory');
+  $('btnHistGiven').textContent = t('given'); $('btnHistTaken').textContent = t('taken'); $('btnHistReceived').textContent = t('received');
+  $('btnHistPaid').textContent = t('paid'); $('btnHistSale').textContent = t('sale'); $('lblHistHint').textContent = t('histHint');
+  $('lblQuickActions').textContent = t('quickActions'); $('btnNewCust').textContent = t('newCust'); $('btnNewEntry').textContent = t('newEntry');
+  $('btnOrders').textContent = t('orders'); $('btnExpenses').textContent = t('expenses'); $('lblRecent').textContent = t('recent');
+  $('lblCustTitle').textContent = t('customers'); $('btnAddCust').textContent = t('add'); $('customerSearch').placeholder = t('searchPh');
+  $('creditSearch').placeholder = t('searchPh'); $('btnBackCredit').textContent = t('back'); $('btnBackHist').textContent = t('back');
+  $('lblCreditTotal').textContent = t('totalAmt'); $('lblCreditBal').textContent = t('balance'); $('lblHistCount').textContent = t('totalRec');
+  $('lblHistTotal').textContent = t('totalAmt'); $('lblNewEntryTitle').textContent = $('editTxId').value ? t('editEntryTitle') : t('newEntryTitle');
+  $('lblEntryCust').textContent = t('custParty'); $('lblEntryKind').textContent = t('entryKind'); $('lblEntryAmt').textContent = t('amount');
+  $('lblEntryDate').textContent = t('date'); $('lblEntryNote').textContent = t('note'); $('lblEntryVoice').textContent = t('voiceLabel');
+  $('btnSaveEntry').textContent = t('saveEntry'); $('lblOrdersTitle').textContent = t('orders'); $('btnSaveOrder').textContent = t('saveOrder');
+  $('lblExpTitle').textContent = t('expenses'); $('btnSaveExp').textContent = t('saveExp'); $('lblRepTitle').textContent = t('reports');
+  $('btnExport').textContent = t('exportData'); $('btnImport').textContent = t('importData');
+  $('navHome').textContent = t('navHome'); $('navCust').textContent = t('navCust'); $('navEntry').textContent = t('navEntry');
+  $('navRep').textContent = t('navRep'); $('navMore').textContent = t('navMore'); $('footerText').textContent = t('footer');
+  $('btnFilterOrders').textContent = filterOrdersByDate ? t('filterOn') : t('filterAll');
+  $('btnFilterExpenses').textContent = filterExpensesByDate ? t('filterOn') : t('filterAll');
+  if ($('lblReceiptModalTitle')) $('lblReceiptModalTitle').textContent = t('receiptTitle');
+  if ($('btnDownloadReceipt')) $('btnDownloadReceipt').textContent = t('downloadReceipt');
+  if ($('btnShareReceiptWa')) $('btnShareReceiptWa').textContent = t('shareWaReceipt');
+  if ($('btnShareReceiptImg')) $('btnShareReceiptImg').textContent = t('shareImgReceipt');
+  if ($('btnCloseReceipt')) $('btnCloseReceipt').textContent = t('closeReceipt');
+}
+
+/* Date Selection */
+function selectDateOffset(offsetDays) {
+  const d = new Date(); d.setDate(d.getDate() + offsetDays);
+  selectedDate = toYMD(d); $('historyDatePicker').value = selectedDate; updateDateChips(); renderHome();
+}
+function onPickHistoryDate(val) { if (!val) return; selectedDate = val; updateDateChips(); renderHome(); }
+function updateDateChips() {
+  const tStr = today(), y = new Date(); y.setDate(y.getDate() - 1); const yStr = toYMD(y);
+  $('chipToday').classList.toggle('active', selectedDate === tStr);
+  $('chipYesterday').classList.toggle('active', selectedDate === yStr);
+  const locale = lang === 'ur' ? 'ur-PK' : 'en-PK';
+  const [yy, mm, dd] = selectedDate.split('-').map(Number);
+  $('selectedDateLabel').textContent = new Date(yy, mm - 1, dd).toLocaleDateString(locale, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+}
+
+$('entryDate').value = today(); $('historyDatePicker').value = selectedDate;
+
+function save() {
+  try { localStorage.setItem(STORE, JSON.stringify(db)); }
+  catch (e) { alert(lang === 'ur' ? 'اسٹوریج بھر گئی ہے!' : 'Storage full!'); return false; }
+  renderHome(); renderCustomers(); renderCredit(); renderReports();
+  return true;
+}
+
+function show(id) {
+  document.querySelectorAll('main section').forEach(s => s.classList.add('hidden'));
+  $(id).classList.remove('hidden');
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === id));
+  if (id === 'customers') renderCustomers(); if (id === 'credit') renderCredit();
+  if (id === 'orders') renderOrders(); if (id === 'expenses') renderExpenses(); if (id === 'reports') renderReports();
+}
+
+/* Customers + Photo */
+let pendingNewCustPhoto = '';
+function newCustomer() {
+  show('customers'); $('customerProfile').classList.add('hidden'); pendingNewCustPhoto = '';
+  $('customerList').innerHTML = `
+    <div class="profileBox">
+      <h2>${t('newCust')}</h2>
+      <input id="newName" placeholder="${lang === 'ur' ? 'کسٹمر کا نام' : 'Customer Name'}">
+      <input id="newPhone" placeholder="${lang === 'ur' ? 'موبائل نمبر' : 'Phone Number'}">
+      <label>${t('photoLabel')}</label>
+      <div class="profile-photo-wrap">
+        <div id="newCustPhotoPreview" class="profile-photo-lg">?</div>
+        <input type="file" accept="image/*" style="width:auto;margin:0" onchange="onNewCustPhoto(this)">
+      </div>
+      <textarea id="newNote" placeholder="${t('note')}"></textarea>
+      <button onclick="saveCustomer()">${lang === 'ur' ? 'کسٹمر محفوظ کریں' : 'Save Customer'}</button>
+    </div>`;
+}
+function onNewCustPhoto(inp) {
+  compressImageFile(inp.files[0], (dataUrl) => {
+    pendingNewCustPhoto = dataUrl;
+    $('newCustPhotoPreview').outerHTML = `<img id="newCustPhotoPreview" src="${dataUrl}" class="profile-photo-lg">`;
+  });
+}
+function saveCustomer() {
+  let name = $('newName').value.trim(); if (!name) return alert(lang === 'ur' ? 'نام درج کریں' : 'Enter a name');
+  db.customers.push({ id: 'C-' + Date.now(), name, phone: $('newPhone').value, photo: pendingNewCustPhoto, note: $('newNote').value });
+  pendingNewCustPhoto = '';
+  save(); renderCustomers(); alert(lang === 'ur' ? 'کسٹمر محفوظ ہوگیا' : 'Customer saved');
+}
+function updateCustomerPhoto(customerId, inp) {
+  compressImageFile(inp.files[0], (dataUrl) => {
+    const c = db.customers.find(x => x.id === customerId);
+    if (!c) return;
+    c.photo = dataUrl;
+    save(); openProfile(customerId);
+  });
+}
+function renderCustomers() {
+  if (!$('customerList')) return;
+  let q = ($('customerSearch').value || '').toLowerCase();
+  let a = db.customers.filter(c => (c.name + ' ' + c.phone + ' ' + c.id).toLowerCase().includes(q));
+  $('customerList').innerHTML = a.length ? a.map(c => {
+    const { recv, pay } = customerNet(c.id);
+    const badge = recv > 0
+      ? `<span class="badge-net badge-recv">${t('receivable')}: ${money(recv)}</span>`
+      : pay > 0
+        ? `<span class="badge-net badge-pay">${t('payable')}: ${money(pay)}</span>`
+        : `<span class="badge-net badge-clear">${money(0)}</span>`;
+    return `<div class="item row">
+      <div class="cust-row">${avatarHtml(c)}<div><b>${esc(c.name)}</b><div class="muted">${esc(c.phone || '—')} · ${badge}</div></div></div>
+      <button class="alt sm" onclick="openProfile('${c.id}')">${lang === 'ur' ? 'پروفائل' : 'Profile'}</button>
+    </div>`;
+  }).join('') : `<div class="empty">${t('noCust')}</div>`;
+}
+
+function openProfile(id) {
+  let c = db.customers.find(x => x.id === id); if (!c) return;
+  clearVoiceNote('profile');
+  let ts = db.transactions.filter(tx => tx.customer === id).slice().reverse();
+  let sum = k => ts.filter(tx => tx.kind === k).reduce((a, tx) => a + Number(tx.amount || 0), 0);
+  $('customerProfile').classList.remove('hidden');
+  $('customerProfile').innerHTML = `
+    <div class="row">
+      <div class="profile-photo-wrap" style="margin:0">
+        ${avatarHtml(c, 'profile-photo-lg')}
+        <div>
+          <h2 style="margin:0">${esc(c.name)}</h2>
+          <div class="muted">${esc(c.phone || '—')} · ${c.id}</div>
+          <label class="alt sm" style="display:inline-block;margin-top:6px;cursor:pointer">
+            📷 ${t('photoLabel')}
+            <input type="file" accept="image/*" class="hidden" onchange="updateCustomerPhoto('${id}', this)">
+          </label>
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="alt sm" onclick="toggleEditCustomerBox('${id}')">✏️ ${lang === 'ur' ? 'ایڈٹ' : 'Edit'}</button>
+        <button class="danger sm" onclick="deleteCustomerSafe('${id}')">🗑 ${lang === 'ur' ? 'ڈیلیٹ' : 'Delete'}</button>
+        <button class="receipt-btn sm" onclick="openCustomerStatement('${id}')">📄 ${lang === 'ur' ? 'اسٹیٹمنٹ' : 'Statement'}</button>
+        <button class="wa sm" onclick="sendWhatsAppReminder('${id}')">💬 ${t('waBtn')}</button>
+        <button class="alt sm" onclick="$('customerProfile').classList.add('hidden')">${lang === 'ur' ? 'بند' : 'Close'}</button>
+      </div>
+    </div>
+    <div id="editCustBox_${id}" class="cust-edit-box hidden">
+      <label>${lang === 'ur' ? 'نام' : 'Name'}</label>
+      <input id="editCustName_${id}" value="${esc(c.name)}">
+      <label>${lang === 'ur' ? 'موبائل نمبر' : 'Phone'}</label>
+      <input id="editCustPhone_${id}" value="${esc(c.phone || '')}">
+      <label>${t('note')}</label>
+      <input id="editCustNote_${id}" value="${esc(c.note || '')}">
+      <button type="button" class="sm" onclick="saveCustomerEdit('${id}')">${lang === 'ur' ? 'تبدیلی محفوظ کریں' : 'Save Changes'}</button>
+    </div>
+    <div class="stats" style="margin-top:12px">
+      <div class="stat">${t('given')}<b>${money(sum('given'))}</b></div>
+      <div class="stat">${t('received')}<b>${money(sum('received'))}</b></div>
+      <div class="stat">${t('taken')}<b>${money(sum('taken'))}</b></div>
+      <div class="stat">${t('paid')}<b>${money(sum('paid'))}</b></div>
+    </div>
+    <div class="profileBox">
+      <h3>${t('newEntry')}</h3>
+      <label>${t('entryKind')}</label>
+      <select id="pKind">
+        <option value="given">${kindName('given')}</option>
+        <option value="received">${kindName('received')}</option>
+        <option value="taken">${kindName('taken')}</option>
+        <option value="paid">${kindName('paid')}</option>
+        <option value="sale">${kindName('sale')}</option>
+      </select>
+      <label>${t('amount')}</label><input id="pAmount" type="number" min="1" placeholder="5000">
+      <label>${t('date')}</label><input id="pDate" type="date" value="${today()}">
+      <label>${t('note')}</label><textarea id="pNote"></textarea>
+      <label>${t('voiceLabel')}</label>
+      <div class="voice-box">
+        <div class="voice-controls">
+          <button type="button" class="voice-btn rec" id="profileRecBtn" onclick="startVoiceRecording('profile')">${t('voiceRec')}</button>
+          <button type="button" class="voice-btn stop hidden" id="profileStopBtn" onclick="stopVoiceRecording('profile')">${t('voiceStop')}</button>
+          <button type="button" class="voice-btn del hidden" id="profileDelBtn" onclick="clearVoiceNote('profile')">${t('voiceDel')}</button>
+          <span class="voice-status" id="profileVoiceStatus">${t('voiceEmpty')}</span>
+        </div>
+        <audio id="profileVoicePreview" class="voice-audio hidden" controls></audio>
+      </div>
+      <button onclick="saveProfileEntry('${id}')">${t('saveEntry')}</button>
+    </div>
+    <h3>${t('txHistory')}</h3>
+    ${ts.length ? ts.map(tx => renderTxItem(tx, id)).join('') : `<div class="empty">${t('noHist')}</div>`}
+    ${ts.length ? `<div style="margin-top:14px"><button type="button" class="wa" style="width:100%" onclick="openReceipt('${ts[0].id}')">${t('sendFullReceiptWa')}</button></div>` : ''}
+  `;
+  updateVoiceUI('profile');
+  hydrateAudioPlayers($('customerProfile'));
+}
+
+function renderTxItem(tx, profileId = '') {
+  const c = db.customers.find(x => x.id === tx.customer);
+  return `<div class="item">
+    <div class="row">
+      <div class="cust-row">
+        ${avatarHtml(c)}
+        <div><b>${esc(c?.name || '—')}</b><div class="muted">${kindName(tx.kind)} · ${esc(normalizeDateKey(tx))}${tx.note ? ' · ' + esc(tx.note) : ''}</div></div>
+      </div>
+      <b>${money(tx.amount)}</b>
+    </div>
+    ${renderVoiceChip(tx)}
+    <div class="item-actions">
+      <button type="button" class="receipt-btn sm" onclick="openReceipt('${tx.id}')">${t('receiptBtn')}</button>
+      <button type="button" class="alt sm" onclick="editTransaction('${tx.id}')">${t('editBtn')}</button>
+      <button type="button" class="danger sm" onclick="deleteTransaction('${tx.id}', '${profileId}')">${t('delBtn')}</button>
+    </div>
+  </div>`;
+}
+
+function editTransaction(txId) {
+  const tx = db.transactions.find(x => x.id === txId);
+  if (!tx) return;
+  show('entry');
+  fillCustomers('entryCustomer');
+  $('editTxId').value = tx.id;
+  $('lblNewEntryTitle').textContent = t('editEntryTitle');
+  $('entryCustomer').value = tx.customer;
+  $('entryKind').value = tx.kind;
+  $('entryAmount').value = tx.amount;
+  $('entryDate').value = normalizeDateKey(tx);
+  $('entryNote').value = tx.note || '';
+  clearVoiceNote('entry');
+  if (tx.audioId || tx.voiceNote) {
+    voiceState.entry.audioId = tx.audioId || null;
+    voiceState.entry.duration = tx.voiceDuration || 0;
+    getAudioSrc(tx).then(src => {
+      if (src) { voiceState.entry.data = src; updateVoiceUI('entry'); }
+    });
+  }
+}
+
+function deleteTransaction(txId, profileId = '') {
+  if (!confirm(lang === 'ur' ? 'کیا آپ یہ انٹری حذف کرنا چاہتے ہیں؟' : 'Delete this transaction?')) return;
+  db.transactions = db.transactions.filter(x => x.id !== txId);
+  save();
+  if (profileId) openProfile(profileId);
+}
+
+function saveProfileEntry(id) {
+  let amount = Number($('pAmount').value); if (amount <= 0) return alert(lang === 'ur' ? 'درست رقم درج کریں' : 'Enter a valid amount');
+  const dVal = $('pDate').value || today();
+  const entryObj = {
+    id: 'T-' + Date.now(), customer: id, kind: $('pKind').value, amount,
+    date: dVal, dateKey: dVal, createdAt: new Date().toISOString(), note: $('pNote').value
+  };
+  if (voiceState.profile.audioId || voiceState.profile.data) {
+    entryObj.audioId = voiceState.profile.audioId || ('AUD-' + Date.now());
+    entryObj.voiceDuration = voiceState.profile.duration || 0;
+    if (voiceState.profile.data) saveAudioBlob(entryObj.audioId, voiceState.profile.data, entryObj.voiceDuration);
+  }
+  db.transactions.push(entryObj);
+  clearVoiceNote('profile');
+  save(); openProfile(id);
+  openReceipt(entryObj.id);
+}
+
+function fillCustomers(selectId) {
+  $(selectId).innerHTML = db.customers.map(c => `<option value="${c.id}">${esc(c.name)} — ${esc(c.phone || c.id)}</option>`).join('') || `<option value="">${t('noCust')}</option>`;
+}
+function newEntry() {
+  show('entry'); fillCustomers('entryCustomer');
+  $('editTxId').value = '';
+  $('lblNewEntryTitle').textContent = t('newEntryTitle');
+  $('entryAmount').value = ''; $('entryNote').value = '';
+  $('entryDate').value = selectedDate || today();
+  clearVoiceNote('entry');
+}
+function saveEntry() {
+  let id = $('entryCustomer').value, amount = Number($('entryAmount').value);
+  if (!id) return alert(t('noCust')); if (amount <= 0) return alert(lang === 'ur' ? 'درست رقم درج کریں' : 'Enter a valid amount');
+  const dVal = $('entryDate').value || today();
+  const editId = $('editTxId').value;
+  const payload = {
+    customer: id, kind: $('entryKind').value, amount,
+    date: dVal, dateKey: dVal, note: $('entryNote').value
+  };
+  if (voiceState.entry.audioId || voiceState.entry.data) {
+    payload.audioId = voiceState.entry.audioId || ('AUD-' + Date.now());
+    payload.voiceDuration = voiceState.entry.duration || 0;
+    if (voiceState.entry.data) saveAudioBlob(payload.audioId, payload.voiceDuration ? voiceState.entry.data : voiceState.entry.data, payload.voiceDuration);
+  }
+  if (editId) {
+    const idx = db.transactions.findIndex(x => x.id === editId);
+    if (idx >= 0) db.transactions[idx] = { ...db.transactions[idx], ...payload };
+  } else {
+    const newTxId = 'T-' + Date.now();
+    db.transactions.push({ id: newTxId, createdAt: new Date().toISOString(), ...payload });
+    selectedDate = dVal; $('historyDatePicker').value = selectedDate;
+    clearVoiceNote('entry'); $('editTxId').value = '';
+    save(); show('home');
+    openReceipt(newTxId);
+    return;
+  }
+  selectedDate = dVal; $('historyDatePicker').value = selectedDate;
+  clearVoiceNote('entry'); $('editTxId').value = '';
+  save(); show('home');
+  openReceipt(editId);
+}
+
+/* Credit & History */
+let creditMode = 'given';
+function openCredit(mode) { creditMode = mode; show('credit'); $('creditTitle').textContent = t(mode); $('creditSearch').value = ''; renderCredit(); }
+function calcCredit(c) {
+  let tx = db.transactions.filter(x => x.customer === c.id);
+  let base = tx.filter(x => x.kind === creditMode).reduce((a, x) => a + Number(x.amount || 0), 0);
+  let settled = tx.filter(x => x.kind === (creditMode === 'given' ? 'received' : 'paid')).reduce((a, x) => a + Number(x.amount || 0), 0);
+  return { base, settled, balance: Math.max(0, base - settled) };
+}
+function renderCredit() {
+  if (!$('creditList')) return;
+  let q = ($('creditSearch').value || '').toLowerCase();
+  let a = db.customers.map(c => ({ c, ...calcCredit(c) })).filter(x => x.base > 0 && (x.c.name + x.c.phone + x.c.id).toLowerCase().includes(q));
+  $('creditTotal').textContent = money(a.reduce((n, x) => n + x.base, 0));
+  $('creditBalance').textContent = money(a.reduce((n, x) => n + x.balance, 0));
+  $('creditList').innerHTML = a.length ? a.map(x => `<div class="item row"><div class="cust-row">${avatarHtml(x.c)}<div><b>${esc(x.c.name)}</b><div class="muted">${esc(x.c.phone || '—')}</div></div></div><div style="text-align:end"><b>${money(x.balance)}</b><div class="muted">${t('balance')}</div></div></div>`).join('') : `<div class="empty">${t('noHist')}</div>`;
+}
+function openHistory(kind) {
+  $('historyTitle').textContent = `${t(kind)} — ${t('txHistory')}`; show('categoryHistory');
+  let records = db.transactions.filter(tx => tx.kind === kind).slice().reverse();
+  $('historyCount').textContent = records.length; $('historyTotal').textContent = money(records.reduce((n, tx) => n + Number(tx.amount || 0), 0));
+  $('historyList').innerHTML = records.length ? records.map(tx => renderTxItem(tx)).join('') : `<div class="empty">${t('noHist')}</div>`;
+  hydrateAudioPlayers($('historyList'));
+}
+function renderHome() {
+  updateDateChips();
+  const dayTx = db.transactions.filter(tx => normalizeDateKey(tx) === selectedDate);
+  const sum = k => dayTx.filter(tx => tx.kind === k).reduce((a, tx) => a + Number(tx.amount || 0), 0);
+  $('sumGiven').textContent = money(sum('given')); $('sumTaken').textContent = money(sum('taken'));
+  $('sumReceivable').textContent = money(Math.max(0, sum('given') - sum('received')));
+  $('sumPayable').textContent = money(Math.max(0, sum('taken') - sum('paid')));
+  $('recentCount').textContent = `${dayTx.length} ${t('records')}`;
+  $('recent').innerHTML = dayTx.length ? dayTx.slice().reverse().map(tx => renderTxItem(tx)).join('') : `<div class="empty">${t('noTxDay')}</div>`;
+  hydrateAudioPlayers($('recent'));
+}
+
+/* Orders & Expenses with Date Filter */
+function toggleOrdersFilter() { filterOrdersByDate = !filterOrdersByDate; $('btnFilterOrders').textContent = filterOrdersByDate ? t('filterOn') : t('filterAll'); renderOrders(); }
+function toggleExpensesFilter() { filterExpensesByDate = !filterExpensesByDate; $('btnFilterExpenses').textContent = filterExpensesByDate ? t('filterOn') : t('filterAll');
+  if ($('lblReceiptModalTitle')) $('lblReceiptModalTitle').textContent = t('receiptTitle');
+  if ($('btnDownloadReceipt')) $('btnDownloadReceipt').textContent = t('downloadReceipt');
+  if ($('btnShareReceiptWa')) $('btnShareReceiptWa').textContent = t('shareWaReceipt');
+  if ($('btnShareReceiptImg')) $('btnShareReceiptImg').textContent = t('shareImgReceipt');
+  if ($('btnCloseReceipt')) $('btnCloseReceipt').textContent = t('closeReceipt'); renderExpenses(); }
+function saveOrder() {
+  let customer = $('orderCustomer').value, total = Number($('orderTotal').value);
+  if (!customer || total <= 0) return alert(lang === 'ur' ? 'کسٹمر اور درست قیمت درج کریں' : 'Enter customer and valid price');
+  const dVal = $('orderDate').value || selectedDate || today();
+  db.orders.push({ customer, desc: $('orderDesc').value, total, advance: Number($('orderAdvance').value || 0), date: dVal, dateKey: dVal });
+  save(); renderOrders(); alert(lang === 'ur' ? 'آرڈر محفوظ ہوگیا' : 'Order saved');
+}
+function renderOrders() {
+  fillCustomers('orderCustomer');
+  const list = filterOrdersByDate ? db.orders.filter(o => (o.dateKey || o.date || today()) === selectedDate) : db.orders;
+  $('orderList').innerHTML = list.map(o => `<div class="item">${esc(db.customers.find(c => c.id === o.customer)?.name || '')} · ${esc(o.desc)}<div class="muted">${esc(o.date || '')} · ${money(o.total)} · ${money(o.advance)}</div></div>`).join('') || `<div class="empty">${t('noOrder')}</div>`;
+}
+function saveExpense() {
+  let amount = Number($('expenseAmount').value); if (amount <= 0) return alert(lang === 'ur' ? 'رقم درج کریں' : 'Enter amount');
+  const dVal = selectedDate || today();
+  db.expenses.push({ name: $('expenseName').value, amount, date: dVal, dateKey: dVal });
+  save(); renderExpenses(); $('expenseName').value = ''; $('expenseAmount').value = '';
+}
+function renderExpenses() {
+  const list = filterExpensesByDate ? db.expenses.filter(e => (e.dateKey || e.date || today()) === selectedDate) : db.expenses;
+  $('expenseList').innerHTML = list.map(e => `<div class="item row"><div>${esc(e.name)}<div class="muted">${esc(e.date || '')}</div></div><b>${money(e.amount)}</b></div>`).join('') || `<div class="empty">${t('noExp')}</div>`;
+}
+
+/* Reports & Import/Export */
+function renderReports() {
+  $('report').innerHTML = `${t('customers')}: <b>${db.customers.length}</b><br>${t('txHistory')}: <b>${db.transactions.length}</b><br>${t('expenses')}: <b>${money(db.expenses.reduce((a, e) => a + Number(e.amount || 0), 0))}</b>`;
+}
+function exportData() {
+  let a = document.createElement('a'), b = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+  a.href = URL.createObjectURL(b); a.download = 'hisabgo-v6-backup.json'; a.click(); URL.revokeObjectURL(a.href);
+}
+function triggerImportData() { $('importFileInput').click(); }
+function importData(inp) {
+  const f = inp.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const parsed = JSON.parse(r.result);
+      if (!parsed || !Array.isArray(parsed.transactions)) throw new Error('Invalid backup');
+      db = {
+        customers: Array.isArray(parsed.customers) ? parsed.customers : [],
+        transactions: parsed.transactions,
+        orders: Array.isArray(parsed.orders) ? parsed.orders : [],
+        expenses: Array.isArray(parsed.expenses) ? parsed.expenses : []
+      };
+      save();
+      alert(lang === 'ur' ? 'بیک اپ کامیابی سے لوڈ ہوگیا!' : 'Backup restored successfully!');
+    } catch (err) {
+      alert(lang === 'ur' ? 'درست JSON بیک اپ فائل منتخب کریں۔' : 'Please select a valid JSON backup file.');
+    }
+    inp.value = '';
+  };
+  r.readAsText(f);
+}
+
+
+/* === V7 PROFESSIONAL RECEIPT GENERATOR === */
+let activeReceiptTxId = null;
+
+function openReceipt(txId) {
+  const tx = db.transactions.find(x => x.id === txId);
+  if (!tx) return;
+  activeReceiptTxId = txId;
+  const c = db.customers.find(x => x.id === tx.customer) || { name: 'Customer', phone: '' };
+  drawReceiptCanvas(tx, c);
+  $('receiptModal').classList.remove('hidden');
+}
+
+function closeReceiptModal() {
+  $('receiptModal').classList.add('hidden');
+}
+
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+  ctx.lineTo(x, y + r);
+  ctx.quadraticCurveTo(x, y, x + r, y);
+  ctx.closePath();
+}
+
+function drawReceiptCanvas(tx, c) {
+  const canvas = $('receiptCanvas');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  const { recv, pay } = customerNet(tx.customer);
+
+  // Clean Luxury Background
+  ctx.fillStyle = '#f4f7fa';
+  ctx.fillRect(0, 0, W, H);
+
+  // Main Card
+  ctx.save();
+  roundRect(ctx, 42, 42, W - 84, H - 84, 34);
+  ctx.fillStyle = '#ffffff';
+  ctx.shadowColor = 'rgba(11, 34, 57, 0.14)';
+  ctx.shadowBlur = 32;
+  ctx.shadowOffsetY = 12;
+  ctx.fill();
+  ctx.restore();
+
+  // Header Gradient Banner
+  ctx.save();
+  roundRect(ctx, 42, 42, W - 84, 250, 34);
+  ctx.clip();
+  const grad = ctx.createLinearGradient(42, 42, W - 42, 292);
+  grad.addColorStop(0, '#0b2239');
+  grad.addColorStop(0.65, '#133b5c');
+  grad.addColorStop(1, '#0e6f68');
+  ctx.fillStyle = grad;
+  ctx.fillRect(42, 42, W - 84, 250);
+  // Gold accent bar
+  ctx.fillStyle = '#d4a017';
+  ctx.fillRect(42, 282, W - 84, 10);
+  ctx.restore();
+
+  // Brand Title
+  ctx.fillStyle = '#f6d365';
+  ctx.font = 'bold 26px system-ui, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('OFFICIAL PAYMENT RECEIPT  •  HISABGO 360°', W / 2, 118);
+
+  ctx.fillStyle = '#ffffff';
+  ctx.font = 'bold 52px system-ui, sans-serif';
+  ctx.fillText(ownerName || 'My Business', W / 2, 186);
+
+  ctx.fillStyle = '#cfe2ee';
+  ctx.font = '24px system-ui, sans-serif';
+  const dtStr = normalizeDateKey(tx);
+  ctx.fillText(`Receipt #${tx.id}   |   Date: ${dtStr}`, W / 2, 238);
+
+  // Amount Highlight Box
+  roundRect(ctx, 96, 336, W - 192, 180, 26);
+  ctx.fillStyle = '#ecfbf7';
+  ctx.fill();
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = '#0e9f84';
+  ctx.stroke();
+
+  ctx.fillStyle = '#097c67';
+  ctx.font = 'bold 26px system-ui, sans-serif';
+  ctx.fillText(kindName(tx.kind).toUpperCase(), W / 2, 392);
+
+  ctx.fillStyle = '#0b2239';
+  ctx.font = 'bold 68px system-ui, sans-serif';
+  ctx.fillText(money(tx.amount), W / 2, 474);
+
+  // Details Table
+  const rows = [
+    ['Customer / Party', c.name || '—'],
+    ['Phone Number', c.phone || '—'],
+    ['Entry Type', kindName(tx.kind)],
+    ['Date', dtStr],
+    ['Description / Note', tx.note || '—'],
+    ['Remaining Receivable', money(recv)],
+    ['Remaining Payable', money(pay)]
+  ];
+
+  let y = 575;
+  ctx.textAlign = 'left';
+  rows.forEach(([label, val], idx) => {
+    if (idx % 2 === 0) {
+      roundRect(ctx, 84, y - 34, W - 168, 66, 14);
+      ctx.fillStyle = '#f8fafc';
+      ctx.fill();
+    }
+    ctx.fillStyle = '#64748b';
+    ctx.font = 'bold 24px system-ui, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText(label, 112, y + 6);
+
+    ctx.fillStyle = '#0b2239';
+    ctx.font = 'bold 25px system-ui, sans-serif';
+    ctx.textAlign = 'right';
+    const txt = String(val).length > 34 ? String(val).slice(0, 34) + '…' : String(val);
+    ctx.fillText(txt, W - 112, y + 6);
+    y += 74;
+  });
+
+  // Footer Stamp
+  ctx.textAlign = 'center';
+  ctx.strokeStyle = '#e2e8f0';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(110, 1118);
+  ctx.lineTo(W - 110, 1118);
+  ctx.stroke();
+
+  ctx.fillStyle = '#0e9f84';
+  ctx.font = 'bold 24px system-ui, sans-serif';
+  ctx.fillText('✔ Verified Digital Ledger Receipt', W / 2, 1158);
+  ctx.fillStyle = '#64748b';
+  ctx.font = '20px system-ui, sans-serif';
+  ctx.fillText('Generated by HisabGo V7 • Smart Business 360°', W / 2, 1192);
+}
+
+function downloadReceiptImage() {
+  const canvas = $('receiptCanvas');
+  const link = document.createElement('a');
+  link.download = `HisabGo-Receipt-${activeReceiptTxId || Date.now()}.png`;
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+}
+
+async function shareReceiptImage() {
+  const canvas = $('receiptCanvas');
+  if (navigator.share && canvas.toBlob) {
+    canvas.toBlob(async (blob) => {
+      if (!blob) return downloadReceiptImage();
+      const file = new File([blob], `HisabGo-Receipt-${activeReceiptTxId || Date.now()}.png`, { type: 'image/png' });
+      try {
+        await navigator.share({ files: [file], title: 'HisabGo Receipt' });
+      } catch (e) {
+        downloadReceiptImage();
+      }
+    }, 'image/png');
+  } else {
+    downloadReceiptImage();
+  }
+}
+
+function shareReceiptToWhatsApp() {
+  const tx = db.transactions.find(x => x.id === activeReceiptTxId);
+  if (!tx) return;
+  const c = db.customers.find(x => x.id === tx.customer) || { name: 'Customer', phone: '' };
+  const { recv, pay } = customerNet(tx.customer);
+  const msg = lang === 'ur'
+    ? `*${ownerName} — آفیشل رسید*\nرسید نمبر: ${tx.id}\nکسٹمر: ${c.name}\nتاریخ: ${normalizeDateKey(tx)}\nقسم: ${kindName(tx.kind)}\nرقم: *${money(tx.amount)}*\nتفصیل: ${tx.note || '—'}\nباقی وصول کرنا ہے: ${money(recv)}\nباقی ادا کرنا ہے: ${money(pay)}`
+    : `*${ownerName} — Official Receipt*\nReceipt #: ${tx.id}\nCustomer: ${c.name}\nDate: ${normalizeDateKey(tx)}\nType: ${kindName(tx.kind)}\nAmount: *${money(tx.amount)}*\nNote: ${tx.note || '—'}\nRemaining Receivable: ${money(recv)}\nRemaining Payable: ${money(pay)}`;
+  let phone = String(c.phone || '').replace(/[^0-9]/g, '');
+  if (phone.startsWith('0')) phone = '92' + phone.slice(1);
+  const url = phone ? `https://wa.me/${phone}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+  window.open(url, '_blank');
+}
+
+
+/* === V8 LEGEND FEATURES === */
+const THEME_KEY = 'hisabgo_theme';
+const PRIVACY_KEY = 'hisabgo_privacy';
+db.closings = db.closings || {};
+db.auditLog = db.auditLog || [];
+
+let currentTheme = localStorage.getItem(THEME_KEY) || 'navy';
+let privacyMode = localStorage.getItem(PRIVACY_KEY) === '1';
+
+function setTheme(th) {
+  currentTheme = ['navy', 'obsidian', 'swiss'].includes(th) ? th : 'navy';
+  localStorage.setItem(THEME_KEY, currentTheme);
+  document.documentElement.setAttribute('data-theme', currentTheme);
+  $('thNavy')?.classList.toggle('active', currentTheme === 'navy');
+  $('thObsidian')?.classList.toggle('active', currentTheme === 'obsidian');
+  $('thSwiss')?.classList.toggle('active', currentTheme === 'swiss');
+}
+
+function togglePrivacyMode() {
+  privacyMode = !privacyMode;
+  localStorage.setItem(PRIVACY_KEY, privacyMode ? '1' : '0');
+  applyPrivacyMode();
+}
+
+function applyPrivacyMode() {
+  document.body.classList.toggle('privacy-blur', privacyMode);
+  if ($('btnPrivacy')) {
+    $('btnPrivacy').textContent = privacyMode
+      ? (lang === 'ur' ? '🙈 مخفی (آن)' : '🙈 Hidden')
+      : (lang === 'ur' ? '👁️ پرائیویسی' : '👁️ Privacy');
+  }
+}
+
+function pushAudit(action, detail) {
+  db.auditLog.unshift({
+    id: 'A-' + Date.now(),
+    action,
+    detail,
+    at: new Date().toISOString()
+  });
+  db.auditLog = db.auditLog.slice(0, 40);
+}
+
+const origDeleteTx = deleteTransaction;
+deleteTransaction = function(txId, profileId = '') {
+  const tx = db.transactions.find(x => x.id === txId);
+  if (!confirm(lang === 'ur' ? 'کیا آپ یہ انٹری حذف کرنا چاہتے ہیں؟' : 'Delete this transaction?')) return;
+  if (tx) pushAudit('DELETE', `${kindName(tx.kind)} ${money(tx.amount)} (${normalizeDateKey(tx)})`);
+  db.transactions = db.transactions.filter(x => x.id !== txId);
+  save();
+  if (profileId) openProfile(profileId);
+};
+
+const origSaveEntry = saveEntry;
+saveEntry = function() {
+  const editId = $('editTxId').value;
+  const amt = Number($('entryAmount').value);
+  const kind = $('entryKind').value;
+  const dVal = $('entryDate').value || today();
+  if (editId && amt > 0) pushAudit('EDIT', `${kindName(kind)} -> ${money(amt)} (${dVal})`);
+  else if (amt > 0) pushAudit('ADD', `${kindName(kind)} ${money(amt)} (${dVal})`);
+  return origSaveEntry();
+};
+
+function renderStoryCards() {
+  const el = $('storyCards');
+  if (!el) return;
+  const cards = db.customers
+    .map(c => ({ c, ...customerNet(c.id) }))
+    .filter(x => x.recv > 0 || x.pay > 0)
+    .sort((a, b) => (b.recv + b.pay) - (a.recv + a.pay))
+    .slice(0, 6);
+
+  if (!cards.length) {
+    el.innerHTML = `<div class="story-card"><small>HISABGO VIP</small><b>${money(0)}</b><span>${lang === 'ur' ? 'کوئی بقایا نہیں' : 'All clear'}</span></div>`;
+    return;
+  }
+  el.innerHTML = cards.map(x => {
+    const label = x.recv > 0 ? (lang === 'ur' ? 'وصولی' : 'Recv') : (lang === 'ur' ? 'ادائیگی' : 'Pay');
+    const val = x.recv > 0 ? x.recv : x.pay;
+    return `<div class="story-card" onclick="show('customers'); openProfile('${x.c.id}')">
+      <small>${label}</small>
+      <b class="blur-val">${money(val)}</b>
+      <span>${esc(x.c.name)}</span>
+    </div>`;
+  }).join('');
+}
+
+function closeDaySnapshot() {
+  const dayTx = db.transactions.filter(tx => normalizeDateKey(tx) === selectedDate);
+  const sum = k => dayTx.filter(tx => tx.kind === k).reduce((a, tx) => a + Number(tx.amount || 0), 0);
+  const snap = {
+    date: selectedDate,
+    sale: sum('sale'),
+    given: sum('given'),
+    received: sum('received'),
+    taken: sum('taken'),
+    paid: sum('paid'),
+    closedAt: new Date().toISOString()
+  };
+  db.closings[selectedDate] = snap;
+  pushAudit('CLOSE_DAY', `Day closed: ${selectedDate} (Sale ${money(snap.sale)})`);
+  save();
+  renderClosingUI();
+  alert(lang === 'ur' ? `${selectedDate} کا روزنامچہ لاک ہوگیا!` : `Day ${selectedDate} closed & locked!`);
+}
+
+function renderClosingUI() {
+  const snap = db.closings && db.closings[selectedDate];
+  const badge = $('closingStatusBadge');
+  const box = $('closingSummary');
+  if (!badge || !box) return;
+  if (snap) {
+    badge.classList.remove('hidden');
+    badge.textContent = lang === 'ur' ? 'لاک شدہ' : 'Locked';
+    box.classList.remove('hidden');
+    box.innerHTML = `<b>${snap.date}</b> · ${kindName('sale')}: <span class="blur-val">${money(snap.sale)}</span> · ${t('given')}: <span class="blur-val">${money(snap.given)}</span> · ${t('received')}: <span class="blur-val">${money(snap.received)}</span>`;
+  } else {
+    badge.classList.add('hidden');
+    box.classList.add('hidden');
+  }
+}
+
+function toggleAuditDrawer() {
+  const drawer = $('auditDrawer');
+  if (!drawer) return;
+  drawer.classList.toggle('hidden');
+  if (!drawer.classList.contains('hidden')) {
+    const rows = (db.auditLog || []).slice(0, 12);
+    drawer.innerHTML = rows.length
+      ? rows.map(r => `<div>• <b>${esc(r.action)}</b> — ${esc(r.detail)} <span class="muted">(${esc(r.at.slice(0,16).replace('T',' '))})</span></div>`).join('')
+      : `<div class="muted">${lang === 'ur' ? 'کوئی آڈٹ ریکارڈ نہیں۔' : 'No audit entries yet.'}</div>`;
+  }
+}
+
+const origRenderHome = renderHome;
+renderHome = function() {
+  origRenderHome();
+  renderStoryCards();
+  renderClosingUI();
+  applyPrivacyMode();
+};
+
+
+/* === V9 VIP LOCK, CUSTOMER EDIT/DELETE, FULL BACKUP & STATEMENT PNG === */
+const PIN_HASH_KEY = 'hisabgo_pin_hash';
+const PIN_ENABLED_KEY = 'hisabgo_pin_enabled';
+let custFilterMode = 'all';
+let pinBuffer = '';
+
+function simpleHash(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0).toString(16);
+}
+function isPinEnabled() {
+  return localStorage.getItem(PIN_ENABLED_KEY) === '1' && !!localStorage.getItem(PIN_HASH_KEY);
+}
+function updatePinStatusUI() {
+  const st = $('lblPinStatus');
+  if (!st) return;
+  st.textContent = isPinEnabled()
+    ? (lang === 'ur' ? 'فعال ہے — ایپ کھلتے ہی 4 ہندسوں کا پن مانگے گا' : 'Enabled — 4-digit PIN required on open')
+    : (lang === 'ur' ? 'ابھی بند ہے — ایپ کھلتے ہی پن نہیں مانگے گا' : 'Off — no PIN required on open');
+}
+function setupOrChangePin() {
+  const pin = prompt(lang === 'ur' ? '4 ہندسوں کا نیا پن کوڈ درج کریں (مثلاً 1234):' : 'Enter a 4-digit PIN (e.g. 1234):');
+  if (!pin || !/^\d{4}$/.test(pin.trim())) {
+    return alert(lang === 'ur' ? 'براہ کرم صرف 4 ہندسوں کا پن درج کریں۔' : 'Please enter exactly 4 digits.');
+  }
+  localStorage.setItem(PIN_HASH_KEY, simpleHash(pin.trim()));
+  localStorage.setItem(PIN_ENABLED_KEY, '1');
+  updatePinStatusUI();
+  alert(lang === 'ur' ? 'اسٹارٹنگ پن لاک آن ہوگیا!' : 'Startup PIN lock enabled!');
+}
+function disablePinLock() {
+  localStorage.setItem(PIN_ENABLED_KEY, '0');
+  updatePinStatusUI();
+  alert(lang === 'ur' ? 'اسٹارٹنگ پن لاک بند کر دیا گیا۔' : 'Startup PIN lock disabled.');
+}
+function showLockIfEnabled() {
+  if (!isPinEnabled()) return;
+  pinBuffer = '';
+  $('lockOwnerSub').textContent = ownerName;
+  $('lockError').textContent = '';
+  renderLockDots();
+  $('lockScreen').classList.remove('hidden');
+}
+function renderLockDots() {
+  const dots = $('lockDots')?.children || [];
+  for (let i = 0; i < dots.length; i++) dots[i].classList.toggle('filled', i < pinBuffer.length);
+}
+function pressPin(d) {
+  if (pinBuffer.length >= 4) return;
+  pinBuffer += d;
+  renderLockDots();
+  if (pinBuffer.length === 4) {
+    if (simpleHash(pinBuffer) === localStorage.getItem(PIN_HASH_KEY)) {
+      pinBuffer = '';
+      $('lockScreen').classList.add('hidden');
+    } else {
+      $('lockError').textContent = lang === 'ur' ? 'غلط پن! دوبارہ کوشش کریں۔' : 'Wrong PIN! Try again.';
+      pinBuffer = '';
+      renderLockDots();
+    }
+  }
+}
+function backspacePin() { pinBuffer = pinBuffer.slice(0, -1); renderLockDots(); }
+function clearPinInput() { pinBuffer = ''; renderLockDots(); $('lockError').textContent = ''; }
+
+function setCustFilter(mode) {
+  custFilterMode = mode;
+  ['all', 'recv', 'pay'].forEach(m => {
+    const id = 'cf' + m[0].toUpperCase() + m.slice(1);
+    $(id)?.classList.toggle('active', m === mode);
+  });
+  renderCustomers();
+}
+
+const origRenderCust = renderCustomers;
+renderCustomers = function() {
+  if (!$('customerList')) return;
+  let q = ($('customerSearch').value || '').toLowerCase();
+  let a = db.customers.filter(c => (c.name + ' ' + c.phone + ' ' + c.id).toLowerCase().includes(q));
+  if (custFilterMode === 'recv') a = a.filter(c => customerNet(c.id).recv > 0);
+  if (custFilterMode === 'pay') a = a.filter(c => customerNet(c.id).pay > 0);
+  $('customerList').innerHTML = a.length ? a.map(c => {
+    const { recv, pay } = customerNet(c.id);
+    const badge = recv > 0
+      ? `<span class="badge-net badge-recv">${t('receivable')}: <span class="blur-val">${money(recv)}</span></span>`
+      : pay > 0
+        ? `<span class="badge-net badge-pay">${t('payable')}: <span class="blur-val">${money(pay)}</span></span>`
+        : `<span class="badge-net badge-clear">${money(0)}</span>`;
+    return `<div class="item row">
+      <div class="cust-row">${avatarHtml(c)}<div><b>${esc(c.name)}</b><div class="muted">${esc(c.phone || '—')} · ${badge}</div></div></div>
+      <button class="alt sm" onclick="openProfile('${c.id}')">${lang === 'ur' ? 'پروفائل' : 'Profile'}</button>
+    </div>`;
+  }).join('') : `<div class="empty">${t('noCust')}</div>`;
+};
+
+function toggleEditCustomerBox(id) {
+  $(`editCustBox_${id}`)?.classList.toggle('hidden');
+}
+function saveCustomerEdit(id) {
+  const c = db.customers.find(x => x.id === id);
+  if (!c) return;
+  const name = ($(`editCustName_${id}`)?.value || '').trim();
+  if (!name) return alert(lang === 'ur' ? 'نام خالی نہیں ہو سکتا۔' : 'Name cannot be empty.');
+  const oldPhone = c.phone || '';
+  c.name = name;
+  c.phone = ($(`editCustPhone_${id}`)?.value || '').trim();
+  c.note = ($(`editCustNote_${id}`)?.value || '').trim();
+  pushAudit('EDIT_CUST', `${c.name} (${oldPhone} -> ${c.phone})`);
+  save();
+  openProfile(id);
+}
+function deleteCustomerSafe(id) {
+  const c = db.customers.find(x => x.id === id);
+  if (!c) return;
+  const txCount = db.transactions.filter(x => x.customer === id).length;
+  const msg = txCount
+    ? (lang === 'ur' ? `${c.name} کی ${txCount} انٹریاں موجود ہیں۔ کیا آپ کسٹمر اور اس کی انٹریاں دونوں ڈیلیٹ کرنا چاہتے ہیں؟` : `${c.name} has ${txCount} transactions. Delete customer and their transactions?`)
+    : (lang === 'ur' ? `کیا آپ ${c.name} کو ڈیلیٹ کرنا چاہتے ہیں؟` : `Delete ${c.name}?`);
+  if (!confirm(msg)) return;
+  db.customers = db.customers.filter(x => x.id !== id);
+  db.transactions = db.transactions.filter(x => x.customer !== id);
+  pushAudit('DEL_CUST', `${c.name} (${txCount} tx removed)`);
+  $('customerProfile').classList.add('hidden');
+  save();
+}
+
+function openCustomerStatement(customerId) {
+  const c = db.customers.find(x => x.id === customerId);
+  if (!c) return;
+  const txList = db.transactions.filter(x => x.customer === customerId).slice(-8);
+  const { recv, pay } = customerNet(customerId);
+  const canvas = $('receiptCanvas');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  activeReceiptTxId = 'STMT-' + customerId;
+
+  ctx.fillStyle = '#f4f7fa';
+  ctx.fillRect(0, 0, W, H);
+  roundRect(ctx, 42, 42, W - 84, H - 84, 34);
+  ctx.fillStyle = '#ffffff';
+  ctx.fill();
+
+  roundRect(ctx, 42, 42, W - 84, 210, 34);
+  ctx.fillStyle = '#0b2239';
+  ctx.fill();
+
+  ctx.fillStyle = '#f6d365';
+  ctx.font = 'bold 24px system-ui, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('STATEMENT OF ACCOUNT  •  HISABGO V9', W / 2, 102);
+  ctx.fillStyle = '#ffffff';
+  ctx.font = 'bold 44px system-ui, sans-serif';
+  ctx.fillText(c.name, W / 2, 162);
+  ctx.fillStyle = '#cfe2ee';
+  ctx.font = '22px system-ui, sans-serif';
+  ctx.fillText(`${ownerName}  |  ${c.phone || '—'}  |  ${today()}`, W / 2, 212);
+
+  ctx.font = 'bold 24px system-ui, sans-serif';
+  ctx.fillStyle = '#097c67';
+  ctx.textAlign = 'left';
+  ctx.fillText(`Receivable: ${money(recv)}`, 90, 310);
+  ctx.fillStyle = '#991b1b';
+  ctx.textAlign = 'right';
+  ctx.fillText(`Payable: ${money(pay)}`, W - 90, 310);
+
+  let y = 380;
+  ctx.textAlign = 'left';
+  txList.forEach(tx => {
+    roundRect(ctx, 80, y - 34, W - 160, 68, 12);
+    ctx.fillStyle = '#f8fafc';
+    ctx.fill();
+    ctx.fillStyle = '#0b2239';
+    ctx.font = 'bold 22px system-ui, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText(`${normalizeDateKey(tx)} · ${kindName(tx.kind)}`, 104, y + 6);
+    ctx.textAlign = 'right';
+    ctx.fillText(money(tx.amount), W - 104, y + 6);
+    y += 82;
+  });
+
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#64748b';
+  ctx.font = '20px system-ui, sans-serif';
+  ctx.fillText('HisabGo V9 VIP • Offline Statement Snapshot', W / 2, H - 86);
+  $('receiptModal').classList.remove('hidden');
+}
+
+/* Complete Backup including IndexedDB Audio */
+const origExportData = exportData;
+exportData = async function() {
+  const voices = [];
+  const idb = await openAudioDB();
+  if (idb) {
+    await new Promise((resolve) => {
+      const req = idb.transaction('voices', 'readonly').objectStore('voices').getAll();
+      req.onsuccess = () => { if (Array.isArray(req.result)) voices.push(...req.result); resolve(); };
+      req.onerror = () => resolve();
+    });
+  }
+  const bundle = { version: 'v9-vip', exportedAt: new Date().toISOString(), ownerName, db, voices };
+  const a = document.createElement('a');
+  const b = new Blob([JSON.stringify(bundle, null, 2)], { type: 'application/json' });
+  a.href = URL.createObjectURL(b);
+  a.download = `hisabgo-v9-full-backup-${today()}.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+};
+
+const origImportData = importData;
+importData = function(inp) {
+  const f = inp.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = async () => {
+    try {
+      const parsed = JSON.parse(r.result);
+      const nextDb = parsed.db || parsed;
+      if (!nextDb || !Array.isArray(nextDb.transactions)) throw new Error('Invalid');
+      if (Array.isArray(parsed.voices)) {
+        for (const v of parsed.voices) {
+          if (v && v.id && v.dataUrl) await saveAudioBlob(v.id, v.dataUrl, v.duration || 0);
+        }
+      }
+      if (parsed.ownerName) { ownerName = parsed.ownerName; localStorage.setItem(OWNER_KEY, ownerName); renderOwnerBanner(); }
+      db = {
+        customers: Array.isArray(nextDb.customers) ? nextDb.customers : [],
+        transactions: nextDb.transactions,
+        orders: Array.isArray(nextDb.orders) ? nextDb.orders : [],
+        expenses: Array.isArray(nextDb.expenses) ? nextDb.expenses : [],
+        closings: nextDb.closings || {},
+        auditLog: nextDb.auditLog || []
+      };
+      save();
+      alert(lang === 'ur' ? 'مکمل بیک اپ (آڈیو سمیت) لوڈ ہوگیا!' : 'Full backup (with audio) restored!');
+    } catch (e) {
+      alert(lang === 'ur' ? 'درست JSON بیک اپ فائل منتخب کریں۔' : 'Please select a valid JSON backup.');
+    }
+    inp.value = '';
+  };
+  r.readAsText(f);
+};
+
+
+/* === V10 ZERO-DEFECT ENGINE === */
+function toast(msg) {
+  const wrap = $('toastContainer');
+  if (!wrap) return;
+  const el = document.createElement('div');
+  el.className = 'toast-item';
+  el.textContent = msg;
+  wrap.appendChild(el);
+  requestAnimationFrame(() => el.classList.add('show'));
+  setTimeout(() => {
+    el.classList.remove('show');
+    setTimeout(() => el.remove(), 220);
+  }, 2600);
+}
+
+function uiConfirm(message, title = (lang === 'ur' ? 'تصدیق' : 'Confirm')) {
+  return new Promise((resolve) => {
+    const modal = $('confirmModal');
+    $('confirmTitle').textContent = title;
+    $('confirmMessage').textContent = message;
+    $('confirmInput').classList.add('hidden');
+    $('confirmCancelBtn').classList.remove('hidden');
+    $('confirmCancelBtn').textContent = lang === 'ur' ? 'منسوخ' : 'Cancel';
+    $('confirmOkBtn').textContent = lang === 'ur' ? 'تصدیق' : 'Confirm';
+    modal.classList.remove('hidden');
+    const cleanup = (val) => { modal.classList.add('hidden'); resolve(val); };
+    $('confirmOkBtn').onclick = () => cleanup(true);
+    $('confirmCancelBtn').onclick = () => cleanup(false);
+  });
+}
+
+function uiPrompt(message, defaultValue = '', title = (lang === 'ur' ? 'درج کریں' : 'Input')) {
+  return new Promise((resolve) => {
+    const modal = $('confirmModal');
+    const inp = $('confirmInput');
+    $('confirmTitle').textContent = title;
+    $('confirmMessage').textContent = message;
+    inp.value = defaultValue;
+    inp.classList.remove('hidden');
+    $('confirmCancelBtn').classList.remove('hidden');
+    $('confirmCancelBtn').textContent = lang === 'ur' ? 'منسوخ' : 'Cancel';
+    $('confirmOkBtn').textContent = lang === 'ur' ? 'محفوظ' : 'Save';
+    modal.classList.remove('hidden');
+    inp.focus();
+    const cleanup = (val) => { modal.classList.add('hidden'); inp.classList.add('hidden'); resolve(val); };
+    $('confirmOkBtn').onclick = () => cleanup(inp.value);
+    $('confirmCancelBtn').onclick = () => cleanup(null);
+  });
+}
+
+/* Upgrade simpleHash to SHA-256 when Web Crypto is available */
+async function hashPinValue(pin) {
+  if (window.crypto && crypto.subtle && window.isSecureContext) {
+    const enc = new TextEncoder().encode('hisabgo-v10:' + pin);
+    const buf = await crypto.subtle.digest('SHA-256', enc);
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+  return 'fnv:' + simpleHash(pin);
+}
+
+setupOrChangePin = async function() {
+  const pin = await uiPrompt(
+    lang === 'ur' ? '4 ہندسوں کا نیا پن کوڈ درج کریں (مثلاً 1234):' : 'Enter a 4-digit PIN (e.g. 1234):',
+    '',
+    lang === 'ur' ? 'اسٹارٹنگ پن لاک' : 'Startup PIN Lock'
+  );
+  if (!pin || !/^\d{4}$/.test(pin.trim())) {
+    return toast(lang === 'ur' ? 'براہ کرم صرف 4 ہندسوں کا پن درج کریں۔' : 'Please enter exactly 4 digits.');
+  }
+  const digest = await hashPinValue(pin.trim());
+  localStorage.setItem(PIN_HASH_KEY, digest);
+  localStorage.setItem(PIN_ENABLED_KEY, '1');
+  updatePinStatusUI();
+  toast(lang === 'ur' ? 'اسٹارٹنگ پن لاک آن ہوگیا!' : 'Startup PIN lock enabled!');
+};
+
+disablePinLock = async function() {
+  const ok = await uiConfirm(lang === 'ur' ? 'کیا آپ اسٹارٹنگ پن لاک بند کرنا چاہتے ہیں؟' : 'Disable startup PIN lock?');
+  if (!ok) return;
+  localStorage.setItem(PIN_ENABLED_KEY, '0');
+  updatePinStatusUI();
+  toast(lang === 'ur' ? 'اسٹارٹنگ پن لاک بند کر دیا گیا۔' : 'Startup PIN lock disabled.');
+};
+
+pressPin = async function(d) {
+  if (pinBuffer.length >= 4) return;
+  pinBuffer += d;
+  renderLockDots();
+  if (pinBuffer.length === 4) {
+    const entered = await hashPinValue(pinBuffer);
+    const saved = localStorage.getItem(PIN_HASH_KEY);
+    if (entered === saved || ('fnv:' + simpleHash(pinBuffer)) === saved) {
+      pinBuffer = '';
+      $('lockScreen').classList.add('hidden');
+      toast(lang === 'ur' ? 'خوش آمدید!' : 'Unlocked!');
+    } else {
+      $('lockError').textContent = lang === 'ur' ? 'غلط پن! دوبارہ کوشش کریں۔' : 'Wrong PIN! Try again.';
+      pinBuffer = '';
+      renderLockDots();
+    }
+  }
+};
+
+/* Orders & Expenses Delete with Audit */
+function deleteOrder(idx) {
+  uiConfirm(lang === 'ur' ? 'کیا آپ یہ آرڈر حذف کرنا چاہتے ہیں؟' : 'Delete this order?').then(ok => {
+    if (!ok) return;
+    const item = db.orders[idx];
+    db.orders.splice(idx, 1);
+    if (item) pushAudit('DEL_ORDER', `${item.desc || 'Order'} ${money(item.total)}`);
+    save(); renderOrders(); toast(lang === 'ur' ? 'آرڈر حذف ہوگیا' : 'Order deleted');
+  });
+}
+function deleteExpense(idx) {
+  uiConfirm(lang === 'ur' ? 'کیا آپ یہ خرچہ حذف کرنا چاہتے ہیں؟' : 'Delete this expense?').then(ok => {
+    if (!ok) return;
+    const item = db.expenses[idx];
+    db.expenses.splice(idx, 1);
+    if (item) pushAudit('DEL_EXP', `${item.name || 'Expense'} ${money(item.amount)}`);
+    save(); renderExpenses(); toast(lang === 'ur' ? 'خرچہ حذف ہوگیا' : 'Expense deleted');
+  });
+}
+
+renderOrders = function() {
+  fillCustomers('orderCustomer');
+  const list = filterOrdersByDate ? db.orders.filter(o => (o.dateKey || o.date || today()) === selectedDate) : db.orders;
+  $('orderList').innerHTML = list.map((o, i) => `
+    <div class="item row">
+      <div>${esc(db.customers.find(c => c.id === o.customer)?.name || '')} · ${esc(o.desc)}
+        <div class="muted">${esc(o.date || '')} · ${money(o.total)} · ${money(o.advance)}</div>
+      </div>
+      <button type="button" class="danger sm" onclick="deleteOrder(${i})">${t('delBtn')}</button>
+    </div>`).join('') || `<div class="empty">${t('noOrder')}</div>`;
+};
+
+renderExpenses = function() {
+  const list = filterExpensesByDate ? db.expenses.filter(e => (e.dateKey || e.date || today()) === selectedDate) : db.expenses;
+  $('expenseList').innerHTML = list.map((e, i) => `
+    <div class="item row">
+      <div>${esc(e.name)}<div class="muted">${esc(e.date || '')}</div></div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <b>${money(e.amount)}</b>
+        <button type="button" class="danger sm" onclick="deleteExpense(${i})">${t('delBtn')}</button>
+      </div>
+    </div>`).join('') || `<div class="empty">${t('noExp')}</div>`;
+};
+
+/* Closed-day soft guard on saveEntry */
+const prevSaveEntryV9 = saveEntry;
+saveEntry = async function() {
+  const dVal = $('entryDate').value || today();
+  if (db.closings && db.closings[dVal]) {
+    const ok = await uiConfirm(
+      lang === 'ur' ? `${dVal} کا روزنامچہ پہلے سے لاک ہے۔ کیا آپ پھر بھی انٹری محفوظ کرنا چاہتے ہیں؟` : `Day ${dVal} is already closed. Save entry anyway?`,
+      lang === 'ur' ? 'لاک شدہ دن کی وارننگ' : 'Closed Day Warning'
+    );
+    if (!ok) return;
+  }
+  return prevSaveEntryV9();
+};
+
+/* Async confirm for deleteTransaction */
+deleteTransaction = async function(txId, profileId = '') {
+  const tx = db.transactions.find(x => x.id === txId);
+  const ok = await uiConfirm(lang === 'ur' ? 'کیا آپ یہ انٹری حذف کرنا چاہتے ہیں؟' : 'Delete this transaction?');
+  if (!ok) return;
+  if (tx) pushAudit('DELETE', `${kindName(tx.kind)} ${money(tx.amount)} (${normalizeDateKey(tx)})`);
+  db.transactions = db.transactions.filter(x => x.id !== txId);
+  save();
+  toast(lang === 'ur' ? 'انٹری حذف ہوگئی' : 'Transaction deleted');
+  if (profileId) openProfile(profileId);
+};
+
+/* Async confirm for deleteCustomerSafe */
+deleteCustomerSafe = async function(id) {
+  const c = db.customers.find(x => x.id === id);
+  if (!c) return;
+  const txCount = db.transactions.filter(x => x.customer === id).length;
+  const msg = txCount
+    ? (lang === 'ur' ? `${c.name} کی ${txCount} انٹریاں موجود ہیں۔ کیا آپ کسٹمر اور اس کی انٹریاں دونوں ڈیلیٹ کرنا چاہتے ہیں؟` : `${c.name} has ${txCount} transactions. Delete customer and their transactions?`)
+    : (lang === 'ur' ? `کیا آپ ${c.name} کو ڈیلیٹ کرنا چاہتے ہیں؟` : `Delete ${c.name}?`);
+  const ok = await uiConfirm(msg);
+  if (!ok) return;
+  db.customers = db.customers.filter(x => x.id !== id);
+  db.transactions = db.transactions.filter(x => x.customer !== id);
+  pushAudit('DEL_CUST', `${c.name} (${txCount} tx removed)`);
+  $('customerProfile').classList.add('hidden');
+  save();
+  toast(lang === 'ur' ? 'کسٹمر حذف ہوگیا' : 'Customer deleted');
+};
+
+setTheme(currentTheme); applyPrivacyMode(); updatePinStatusUI(); setLang(lang); startClock(); showLockIfEnabled();
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(err => console.log('Service worker registration failed:', err)));
+}
+</script>
+</body>
+</html>
